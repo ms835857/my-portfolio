@@ -20,13 +20,13 @@ export const projects = [
   },
   "solution": {
     "paragraphs": [
-      "Three.js renders a galaxy of six travel themes. D3 positions destinations around each theme, and search moves the camera to a matching place. Each package shows group size, difficulty and included services. This university prototype uses sample prices and does not process bookings."
+      "Three.js renders a galaxy of six travel themes. D3 positions destinations around each theme, and travelers can filter the results. Each package shows group size, difficulty and included services. This university prototype uses sample prices and does not process bookings."
     ]
   },
   "keyFeatures": [
     "101 destinations and 307 sample trips",
-    "Interactive hubs, camera search and trip filters",
-    "Save a trip plan as a text file"
+    "Interactive hubs and trip filters",
+    "Compare package prices and durations"
   ],
   "techStack": [
     "React",
