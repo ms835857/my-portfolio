@@ -9,7 +9,7 @@ const BackButton = ({ onClick }) => {
       style={{ backfaceVisibility: 'visible' }}
     >
       <div className="fab-inner">
-        <ion-icon name="arrow-back-outline"></ion-icon>
+        <span style={{ color: "white", fontSize: 24 }}>←</span>
       </div>
     </button>
   );

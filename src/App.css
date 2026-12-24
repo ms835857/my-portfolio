@@ -1194,3 +1194,54 @@ article,
 }
 
 
+
+.global-world { transition: none; }
+.global-scene, .world-side { height: 100dvh; }
+.demo-links {display:flex;flex-wrap:wrap;gap:12px}
+.demo-links a {color:#ffcf78;padding:13px 18px;border:1px solid #705733;border-radius:12px}
+.demo-links a:hover, .demo-links a:focus-visible {background:#362914}
+#about .hero-main-title {text-transform:none}
+#about .hero-subheadline strong {display:inline}
+@media(max-width:600px){
+  .scroll-container section {padding:18px}
+  .hero-cta-group {flex-direction:column}
+  .hero-cta-group button {width:100%;justify-content:center}
+  .featured-meta,.featured-header {flex-wrap:wrap}
+  .featured-content {min-width:0}
+  .side-content {padding-bottom:78px}
+  .project-list,.service-list {grid-template-columns:minmax(0,1fr)}
+}
+.world-front .navbar {bottom:auto;right:auto;width:max-content;max-width:96vw}
+.side-content {scroll-padding-top:90px}
+@media(max-width:1249px) {
+  .side-content main {width:min(950px, 94%);margin:92px auto 72px}
+  .side-content .sidebar,.side-content .main-content,.side-content article {width:100%;min-width:0;max-width:100%}
+  .side-content .filter-list {display:flex;flex-wrap:wrap;gap:10px 18px;margin:18px 0}
+  .filter-item button {color:#ddd}
+  .filter-item button.active {color:#ffcf78}
+  .sidebar .info-content {min-width:0}
+  .sidebar .name {overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:768px){
+  .world-front .navbar {padding:8px}
+  .world-front .navbar-list {flex-wrap:nowrap;gap:0}
+  .world-front .navbar-link{padding:6px 8px}
+  .featured-btn {grid-template-columns:minmax(0,1fr);padding:14px;gap:8px}
+  .featured-btn .project-img {min-height:0;height:auto;aspect-ratio:1.6}
+  .featured-badges,.detail-stats-bar,.detail-links {flex-wrap:wrap}
+  .project-detail-view {padding:10px 0 65px}
+  .detail-header-cinematic {padding:18px;left:0;width:100%}
+  .detail-title-large {font-size:1.6rem}
+  .hero-badge-tag {font-size:11px}
+  .project-item,.service-item {min-width:0}
+  .hero-cta-group button {white-space:normal}
+}
+@media(max-width:1249px) {
+  .world-back .sidebar {display:none}
+  .world-back .media-carousel {height:auto}
+  .world-back .carousel-slide {height:auto;aspect-ratio:1.62;object-fit:contain}
+  .world-back .detail-header-cinematic {position:static;background:#191919}
+  .world-back .detail-title-large {letter-spacing:-.03em}
+  .world-back .carousel-controls {top:26%}
+  .world-back .feature-grid {grid-template-columns:minmax(0,1fr)}
+}

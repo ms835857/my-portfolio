@@ -1,4 +1,121 @@
 export const projects = [
+{
+  "title": "Z-Tour · Explore Pakistan",
+  "domainCategory": "dev",
+  "projectType": "university projects",
+  "category": "university projects",
+  "img": "./assets/images/tour-preview.jpg",
+  "media": [
+    "./assets/images/tour-preview.jpg"
+  ],
+  "featured": true,
+  "badge": "University project",
+  "role": "React developer",
+  "timeline": "Prototype",
+  "description": "Compare sample trips across Pakistan by destination, duration and price.",
+  "challenge": {
+    "paragraphs": [
+      "Travelers need to compare packages without opening dozens of separate pages."
+    ]
+  },
+  "solution": {
+    "paragraphs": [
+      "A searchable list works alongside the 3D explorer. Each package shows group size, difficulty and included services. This university prototype uses sample prices and does not process bookings."
+    ]
+  },
+  "keyFeatures": [
+    "101 destinations and 307 sample trips",
+    "City, nature and heritage filters",
+    "Save a trip plan as a text file"
+  ],
+  "techStack": [
+    "React",
+    "Three.js",
+    "Tailwind CSS"
+  ],
+  "links": {
+    "live": "https://ms835857.github.io/z-tour/",
+    "github": "https://github.com/ms835857/z-tour"
+  }
+},
+{
+  "title": "Freight load planner",
+  "domainCategory": "dev",
+  "projectType": "personal projects",
+  "category": "personal projects",
+  "img": "./assets/images/load-preview.jpg",
+  "media": [
+    "./assets/images/load-preview.jpg"
+  ],
+  "featured": true,
+  "badge": "Interactive tool",
+  "role": "Web developer",
+  "timeline": "Working demo",
+  "description": "See how empty miles, tolls and fees affect a load offer.",
+  "challenge": {
+    "paragraphs": [
+      "A rate based only on loaded miles hides the cost of reaching pickup."
+    ]
+  },
+  "solution": {
+    "paragraphs": [
+      "The calculator includes empty miles, itemizes costs and exports a CSV for comparing offers. Inputs stay in the browser."
+    ]
+  },
+  "keyFeatures": [
+    "Live balance and gross per mile",
+    "Input checks and sample reset",
+    "CSV export"
+  ],
+  "techStack": [
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "links": {
+    "live": "./load-planner.html",
+    "github": ""
+  }
+},
+{
+  "title": "KisanSaathi",
+  "domainCategory": "dev",
+  "projectType": "university projects",
+  "category": "university projects",
+  "img": "./assets/images/icon-app.svg",
+  "media": [
+    "./assets/images/icon-app.svg"
+  ],
+  "featured": true,
+  "badge": "University project",
+  "role": "Mobile project contributor",
+  "timeline": "Prototype",
+  "description": "A Flutter farming prototype with field records, leaf scans and a farm supply catalog.",
+  "challenge": {
+    "paragraphs": [
+      "Farmers need to keep field records and review crop concerns from a phone."
+    ]
+  },
+  "solution": {
+    "paragraphs": [
+      "The Android coursework prototype brings field records and a scan workflow together. The store uses Firebase and sample listings. Scan results are experimental."
+    ]
+  },
+  "keyFeatures": [
+    "Field and expense records",
+    "Leaf image screening",
+    "Prototype store and order history"
+  ],
+  "techStack": [
+    "Flutter",
+    "Firebase",
+    "Android"
+  ],
+  "links": {
+    "live": "",
+    "github": ""
+  }
+},
   {
     title: 'USTEC Algorithmic Trading Ecosystem',
     domainCategory: 'dev',
@@ -8,87 +125,16 @@ export const projects = [
     media: [
       './assets/images/project-4.png'
     ],
-    featured: true,
+    featured: false,
     badge: 'Flagship Case Study',
     role: 'Full Stack & Algo Engineer',
     timeline: '8+ Months',
     description: 'Real-Time Automated Trading & Live Analytics Engine for Nasdaq 100 (USTEC)',
-    problemGoal: 'In high-volatility financial markets like USTEC (Nasdaq 100), a 500-millisecond latency delay or emotional execution error can destroy thousands of dollars in capital.',
-    whatIBuilt: 'Engineered a high-speed Python processing engine connected via microsecond MQL5 bridge directly to MetaTrader 5 brokers, paired with a 24/7 React web monitoring dashboard.',
-    challenge: {
-      paragraphs: [
-        'Why It Matters: Manual traders suffer from execution latency and emotional drawdowns during sharp intraday volatility spikes. Replaced manual latency with zero-delay automated execution.'
-      ],
-      bullets: [
-        'Microsecond order execution via custom MQL5 to Python IPC bridge',
-        'Real-time statistical momentum filtering to eliminate market noise',
-        'Real-time WebSocket tick ingestion & live risk control boundary enforcement'
-      ]
-    },
-    solution: {
-      paragraphs: [
-        'The Solution Engineered: A lightweight local execution engine synchronized in real-time with a remote React dashboard for live telemetry, automated trailing stops, and remote risk overrides.'
-      ],
-      bullets: [
-        'Real-time tick processing & sub-second price evaluation',
-        'Automated trailing stop-loss & daily drawdown boundary auto-close',
-        'Cross-platform Python engine + React web telemetry portal'
-      ]
-    },
-    keyFeatures: [
-      '⚡ Sub-Second Tick Processing: Ingests live market ticks and evaluates technical triggers in microseconds',
-      '🤖 Zero-Emotion Execution: Hands-free order placement with dynamic trailing stops and risk protection',
-      '💻 Dual Web + Desktop Architecture: Python backend engine paired with a responsive React dashboard',
-      '🛡️ Hardcoded Capital Protection: Automatically closes positions upon reaching pre-set daily risk limits',
-      '📊 5+ Year Backtesting Engine: Quantitative backtesting across multi-year historical tick data'
-    ],
+    challenge: { paragraphs: ['How can a trader inspect rule-based signals and monitor the state of a Python trading process?'] },
+    solution: { paragraphs: ['A Python service connects to MetaTrader 5 and sends status updates to a React dashboard. The dashboard presents signals and risk settings for review.'] },
+    keyFeatures: ['Live monitoring dashboard', 'Configurable trading rules', 'Backtesting workflow'],
     techStack: ['Python', 'React', 'MQL5 / .NET', 'WebSockets', 'Pandas'],
     links: { live: '', github: 'https://github.com/ms835857/USTEC-Bot-Multithread-Architecture' }
-  },
-  {
-    title: 'Z-Tour 3D Tourism Discovery Platform',
-    domainCategory: 'dev',
-    projectType: 'personal projects',
-    category: 'personal projects',
-    img: './assets/images/project-9.png',
-    media: [
-      './assets/images/project-9.png'
-    ],
-    featured: true,
-    badge: 'Interactive Web App',
-    role: 'Full Stack Developer',
-    timeline: 'April 2025 — Present',
-    description: 'Interactive 3D Tourism Explorer & Booking Engine for 80+ destinations across Pakistan',
-    problemGoal: 'Flat, static travel directories suffer from high drop-off rates because visitors cannot visualize experiences before booking.',
-    whatIBuilt: 'Built an interactive galaxy-themed 3D force-directed node graph replacing static text lists with engaging visual exploration.',
-    challenge: {
-      paragraphs: [
-        'Why It Matters: Increasing user engagement and session duration required custom 3D force physics and real-time screen coordinate projection.'
-      ],
-      bullets: [
-        'Dynamic camera auto-flying to destination nodes on search input',
-        'Real-time 3D-to-2D screen coordinate projection for floating package cards',
-        'Multi-axis filter matrix (province, budget bracket, trip duration, group size)'
-      ]
-    },
-    solution: {
-      paragraphs: [
-        'The Solution Engineered: Combined React 19, Three.js, and D3 force physics to deliver a frosted-glass travel discovery portal with responsive mobile bottom-sheet drawers.'
-      ],
-      bullets: [
-        'Custom D3 force-directed 3D hub graph network',
-        'Floating card overlays tracking 3D node movement in real-time',
-        'Frosted glass design system with responsive mobile carousels'
-      ]
-    },
-    keyFeatures: [
-      '🌌 Interactive 3D Force Graph: 6 galactic hubs & 80+ destination nodes with glow shaders',
-      '🔍 Auto-Fly Search Engine: Smooth camera flying transitions to matching destination as user types',
-      '🎯 Multi-Axis Filter Matrix: Real-time filtering by budget bracket, duration, and trip category',
-      '📱 Mobile-First Responsive UI: Bottom sheet filter drawer & gesture carousel for mobile screens'
-    ],
-    techStack: ['React 19', 'Three.js', 'R3F / Drei', 'D3 Force', 'Tailwind CSS', 'Vite'],
-    links: { live: 'https://ms835857.github.io/z-tour/', github: 'https://github.com/ms835857/z-tour' }
   },
   {
     title: 'GOLD Algorithmic Execution Engine',
@@ -103,23 +149,9 @@ export const projects = [
     role: 'Algorithm Engineer',
     timeline: '6+ Months',
     description: 'Automated Quantitative Execution System for XAUUSD (Gold) with dynamic risk controls',
-    problemGoal: 'Gold markets experience extreme news-driven price spikes that routinely liquidate unmanaged trading accounts.',
-    whatIBuilt: 'Developed a data-driven Python trading bot integrated with MetaTrader 5 API to capture intraday momentum breakouts.',
-    challenge: {
-      paragraphs: [
-        'Why It Matters: Eliminates panic trading and protects capital through algorithmic momentum tracking and hardcoded risk rules.'
-      ]
-    },
-    solution: {
-      paragraphs: [
-        'The Solution Engineered: Automated position sizing and ATR-based dynamic stop-loss adjustments to shield capital against unexpected market slippage.'
-      ]
-    },
-    keyFeatures: [
-      '📈 Quantitative Breakout Strategy: Objective algorithm monitors volume & breakout levels',
-      '🛡️ Dynamic Stop-Loss & Take-Profit: Real-time risk adjustments based on ATR volatility',
-      '🔗 MetaTrader 5 Native Integration: Direct API connection for lightning-fast execution'
-    ],
+    challenge: { paragraphs: ['How can a trader apply the same position sizing rules across changing market conditions?'] },
+    solution: { paragraphs: ['A Python prototype uses price data from MetaTrader 5 to calculate position sizes and update stop levels.'] },
+    keyFeatures: ['Breakout monitoring', 'Volatility-based stop levels', 'MetaTrader integration'],
     techStack: ['Python', 'MetaTrader 5 API', 'Pandas', 'NumPy'],
     links: { live: '', github: '' }
   },

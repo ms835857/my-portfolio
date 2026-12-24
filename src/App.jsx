@@ -5,7 +5,7 @@ import About from './components/About';
 import Resume from './components/Resume';
 import Portfolio from './components/Portfolio';
 import Contact from './components/Contact';
-import ThreeBackground from './components/ThreeBackground';
+const ThreeBackground = React.lazy(() => import('./components/ThreeBackground'));
 import ProjectDetailView from './components/ProjectDetailView';
 import ProjectNavbar from './components/ProjectNavbar';
 import BackButton from './components/BackButton';
@@ -22,7 +22,7 @@ function App() {
   const [activeSection, setActiveSection] = useState('about');
   const [isFlipped, setIsFlipped] = useState(false);
   const [selectedProjectIndex, setSelectedProjectIndex] = useState(0);
-  const [isLoading, setIsLoading] = useState(false);
+  const [useEffects] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 800px)').matches && !!document.createElement('canvas').getContext('webgl2'));
   const worldRef = useRef(null);
   const sceneRef = useRef(null);
 
@@ -86,7 +86,7 @@ function App() {
       gsap.to(worldRef.current, {
         rotationY: isFlipped ? 180 : 0,
         z: -600,
-        duration: 1.0,
+        duration: useEffects ? 0.65 : 0,
         ease: 'power3.out',
         onComplete: () => {
           ScrollTrigger.refresh();
@@ -106,11 +106,11 @@ function App() {
 
   return (
     <>
-      <ThreeBackground />
+      {useEffects && <React.Suspense fallback={null}><ThreeBackground /></React.Suspense>}
       <div className="global-scene" ref={sceneRef} style={{ opacity: 1 }}>
         <div className={`global-world ${isFlipped ? 'is-flipped' : ''}`} ref={worldRef}>
           {/* Front Side */}
-          <div className="world-side world-front">
+          <div className="world-side world-front" inert={isFlipped}>
             <Navbar activeSection={activeSection} />
             <div className="side-content">
               <main>
@@ -130,7 +130,7 @@ function App() {
           </div>
 
           {/* Back Side */}
-          <div className="world-side world-back">
+          <div className="world-side world-back" inert={!isFlipped}>
             <BackButton onClick={handleReturn} />
             <div className="side-content">
               <main>

@@ -61,11 +61,10 @@ const Contact = () => {
       <header className="cta-section-header" ref={titleRef} style={{ marginBottom: '30px' }}>
         <span className="hero-badge-tag">LET'S WORK TOGETHER</span>
         <h2 className="h2 article-title" style={{ fontSize: '2.1rem', marginTop: '10px', lineHeight: '1.25' }}>
-          Let’s Build Something That Actually Delivers Results.
+          What would you like to build?
         </h2>
         <p style={{ color: 'var(--light-gray)', fontSize: '1.05rem', lineHeight: '1.65', marginTop: '12px' }}>
-          Have a critical web application, SaaS platform, or automated system to build? 
-          Stop risking time on generic coders. Let’s discuss your vision and build a product worth paying for.
+          Describe the project, your deadline and any existing tools. I’ll suggest a first milestone and estimate the work.
         </p>
       </header>
 
@@ -77,7 +76,7 @@ const Contact = () => {
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', padding: '14px 20px', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid var(--jet)', borderRadius: '12px', color: 'var(--white-2)', textDecoration: 'none', fontWeight: '600', transition: 'all 0.3s ease' }}
         >
           <ion-icon name="mail-outline" style={{ fontSize: '20px', color: 'var(--orange-yellow-crayola)' }}></ion-icon>
-          <span>Schedule A Technical Call</span>
+          <span>Email me</span>
         </a>
 
         <a 
@@ -104,7 +103,7 @@ const Contact = () => {
       </div>
 
       <div className="contact-form" ref={formRef}>
-        <h3 className="h3 form-title">Send A Direct Inquiry</h3>
+        <h3 className="h3 form-title">Draft a WhatsApp message</h3>
         <form className="form" onSubmit={handleSubmit}>
           <div className="input-wrapper">
             <input
@@ -136,7 +135,7 @@ const Contact = () => {
           ></textarea>
           <button className="form-btn" type="submit" disabled={!isValid} style={{ width: '100%', justifyContent: 'center' }}>
             <ion-icon name="paper-plane-outline"></ion-icon>
-            <span>Send Direct Message</span>
+            <span>Review in WhatsApp</span>
           </button>
         </form>
       </div>

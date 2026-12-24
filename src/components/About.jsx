@@ -56,36 +56,11 @@ const About = ({ activeDomain = 'all' }) => {
   }, { dependencies: [activeDomain], revertOnUpdate: true });
 
   const services = [
-    {
-      title: 'SaaS & MVP Engineering',
-      text: 'Transform complex concepts into launch-ready web platforms. Built with Next.js and .NET for rapid deployment, high performance, and friction-free user onboarding.',
-      icon: './assets/images/icon-design.svg',
-      category: 'dev'
-    },
-    {
-      title: 'High-Conversion Frontends',
-      text: 'Sub-second load times, responsive UI, and optimized conversion paths engineered with React and Next.js to turn cold visitors into active, paying customers.',
-      icon: './assets/images/icon-dev.svg',
-      category: 'dev'
-    },
-    {
-      title: 'Enterprise Backend & API Architecture',
-      text: 'Secure, scalable REST APIs and microservices powered by .NET and Python. Designed for 99.9% uptime, data integrity, and high-concurrency workloads.',
-      icon: './assets/images/icon-dev.svg',
-      category: 'dev'
-    },
-    {
-      title: 'Workflow & AI Automation',
-      text: 'Eliminate expensive manual operations. I build custom AI integrations, real-time data pipelines, and automated trading algorithms that execute with microsecond precision.',
-      icon: './assets/images/icon-app.svg',
-      category: 'dev'
-    },
-    {
-      title: 'Commercial & Growth Strategy',
-      text: 'Leveraging 5 years of sales and marketing strategy to align technical architecture with customer acquisition, lower retention costs, and business growth.',
-      icon: './assets/images/icon-app.svg',
-      category: 'sales'
-    }
+    {title:'Websites and dashboards',text:'Build a responsive React interface, add a lead form or repair a broken checkout.',icon:'./assets/images/icon-design.svg',category:'dev'},
+    {title:'Mobile apps',text:'Turn a single workflow into a Flutter app with sign-in, cloud data and a testable Android build.',icon:'./assets/images/icon-app.svg',category:'dev'},
+    {title:'Python automation',text:'Move data between files, APIs and reports. Flag unexpected records so you can review them.',icon:'./assets/images/icon-dev.svg',category:'dev'},
+    {title:'Integration and repair',text:'Trace a failing request across the interface and backend, then add a test for the fix.',icon:'./assets/images/icon-dev.svg',category:'dev'},
+    {title:'Sales workflows',text:'Map how inquiries reach your team and design a follow-up process around the tools you already use.',icon:'./assets/images/icon-app.svg',category:'sales'}
   ];
 
   const filteredServices = activeDomain === 'all'
@@ -93,21 +68,9 @@ const About = ({ activeDomain = 'all' }) => {
     : services.filter(s => s.category === activeDomain || s.category === 'both');
 
   const whyWorkWithMe = [
-    {
-      title: 'Commercial + Engineering Mindset',
-      badge: '5+ Years Growth Experience',
-      text: '5 years in sales and marketing means I write code designed to hit your business milestones, lower acquisition costs, and boost conversion—not just pass unit tests.'
-    },
-    {
-      title: 'Obsessed With Business Outcomes',
-      badge: 'ROI First',
-      text: 'I measure software quality by commercial metrics: sub-second API latency, 99.9% uptime, reduced server overhead, and frictionless user onboarding.'
-    },
-    {
-      title: 'Product-Level Full Stack Autonomy',
-      badge: 'Zero Hand-Holding',
-      text: 'From architectural design to database optimization, frontend engineering, and deployment pipelines, I take complete ownership so you can focus on scaling.'
-    }
+    {title:'Define the result',badge:'01',text:'We agree on a user action, the expected result and a price for the first milestone.'},
+    {title:'Try a working version',badge:'02',text:'You test the main workflow on your device and highlight what needs to change.'},
+    {title:'Own the handoff',badge:'03',text:'Get the agreed source files, setup steps and a checklist for verifying the result.'}
   ];
 
   const scrollToSection = (id) => {
@@ -119,39 +82,37 @@ const About = ({ activeDomain = 'all' }) => {
     <div className="about" ref={containerRef}>
       {/* 1. HERO SECTION */}
       <header className="hero-landing" ref={heroRef}>
-        <div className="hero-badge-tag">FULL STACK ENGINEER & TECHNICAL PARTNER</div>
+        <div className="hero-badge-tag">Muhammad Saad · Freelance developer</div>
         <h1 className="h1 hero-main-title">
-          I Build High-Performance Web Apps & Automated Systems That Turn Traffic Into Revenue
+          Websites, mobile apps and everyday automation
         </h1>
         <p className="hero-subheadline">
-          <strong>React. Next.js. .NET. Python.</strong> I pair enterprise-grade software engineering with 5 years of sales and marketing strategy to build software that scales, converts, and delivers measurable business ROI.
+          I build with <strong>React, Flutter and Python.</strong> Show me a task you repeat, a feature you need or a bug that blocks your customers.
         </p>
         <div className="hero-cta-group">
           <button className="btn-hero-primary" onClick={() => scrollToSection('portfolio')}>
             <ion-icon name="briefcase-outline"></ion-icon>
-            <span>Explore Case Studies →</span>
+            <span>View projects →</span>
           </button>
           <button className="btn-hero-secondary" onClick={() => scrollToSection('contact')}>
             <ion-icon name="paper-plane-outline"></ion-icon>
-            <span>Book A Technical Consult</span>
+            <span>Request a quote</span>
           </button>
         </div>
       </header>
 
       {/* 2. ABOUT / INTRO SECTION */}
       <div className="about-intro-block" ref={textRef} style={{ marginBottom: '40px' }}>
-        <h3 className="h3 service-title">The Difference</h3>
-        <p className="service-item-text" style={{ fontSize: '1.05rem', color: 'var(--light-gray)', lineHeight: '1.75' }}>
-          Most developers build for code execution. <strong>I build for business growth.</strong>
-        </p>
-        <p className="service-item-text" style={{ fontSize: '1rem', color: 'var(--light-gray-70)', lineHeight: '1.7', marginTop: '12px' }}>
-          With a technical foundation in <strong>React, Next.js, .NET, and Python</strong> backed by 5 years in revenue-generating sales and marketing roles, I bridge the gap between engineering precision and commercial success. Whether you are launching a high-stakes SaaS MVP, scaling enterprise APIs, or automating mission-critical workflows, I build resilient, fast, and conversion-optimized digital products that give your company an unfair market advantage.
-        </p>
+        <h3 className="h3 service-title">Try a project</h3>
+        <div className="demo-links">
+          <a href="./load-planner.html">Freight calculator ↗</a>
+          <a href="https://ms835857.github.io/z-tour/">Z-Tour travel explorer ↗</a>
+        </div>
       </div>
 
       {/* 3. ENGINEERED SOLUTIONS */}
       <div className="service" ref={servicesRef}>
-        <h3 className="h3 service-title">Engineered Solutions</h3>
+        <h3 className="h3 service-title">How I can help</h3>
         <ul className="service-list">
           {filteredServices.map((service, index) => (
             <li key={index} className="service-item">
@@ -169,8 +130,8 @@ const About = ({ activeDomain = 'all' }) => {
 
       {/* 4. WHY WORK WITH ME */}
       <div className="why-work-with-me" ref={whyWorkRef} style={{ marginTop: '40px' }}>
-        <h3 className="h3 service-title">Why Work With Me</h3>
-        <ul className="why-list" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px', padding: 0 }}>
+        <h3 className="h3 service-title">Working together</h3>
+        <ul className="why-list" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '20px', padding: 0 }}>
           {whyWorkWithMe.map((item, index) => (
             <li key={index} className="why-card content-card" style={{ padding: '24px', background: 'var(--border-gradient-onyx)', borderRadius: '16px', border: '1px solid var(--jet)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
