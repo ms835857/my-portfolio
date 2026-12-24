@@ -79,6 +79,23 @@ const Resume = ({ activeDomain = 'all' }) => {
   ];
 
   const experience = [
+    {
+      company: 'Indus Web Agency',
+      role: 'Developer · Web, mobile and automation',
+      duration: 'Current',
+      category: 'both',
+      bullets: [
+        'Develop websites and mobile apps and automate repetitive business tasks.',
+        'Professional reference available on request from Muhammad Afzal, Indus Web Agency.'
+      ]
+    },
+    {
+      company: 'Indus Transport LLC',
+      role: 'Dispatch sales',
+      duration: 'Current',
+      category: 'sales',
+      text: 'Work with US owner-operators and fleets to understand their dispatch needs and arrange service calls.'
+    },
     { 
       company: 'Naqsha Bazzar', 
       role: 'Sales Manager', 

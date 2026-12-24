@@ -12,7 +12,7 @@ export const projects = [
   "badge": "University project",
   "role": "React developer",
   "timeline": "Prototype",
-  "description": "Compare sample trips across Pakistan by destination, duration and price.",
+  "description": "Navigate a 3D graph of Pakistan and compare sample trips across 101 destinations.",
   "challenge": {
     "paragraphs": [
       "Travelers need to compare packages without opening dozens of separate pages."
@@ -20,21 +20,22 @@ export const projects = [
   },
   "solution": {
     "paragraphs": [
-      "A searchable list works alongside the 3D explorer. Each package shows group size, difficulty and included services. This university prototype uses sample prices and does not process bookings."
+      "Three.js renders a galaxy of six travel themes. D3 positions destinations around each theme, and search moves the camera to a matching place. Each package shows group size, difficulty and included services. This university prototype uses sample prices and does not process bookings."
     ]
   },
   "keyFeatures": [
     "101 destinations and 307 sample trips",
-    "City, nature and heritage filters",
+    "Interactive hubs, camera search and trip filters",
     "Save a trip plan as a text file"
   ],
   "techStack": [
     "React",
     "Three.js",
+    "D3 Force",
     "Tailwind CSS"
   ],
   "links": {
-    "live": "https://ms835857.github.io/z-tour/",
+    "live": "/z-tour/",
     "github": "https://github.com/ms835857/z-tour"
   }
 },

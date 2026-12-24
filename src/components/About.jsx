@@ -106,7 +106,7 @@ const About = ({ activeDomain = 'all' }) => {
         <h3 className="h3 service-title">Try a project</h3>
         <div className="demo-links">
           <a href="./load-planner.html">Freight calculator ↗</a>
-          <a href="https://ms835857.github.io/z-tour/">Z-Tour travel explorer ↗</a>
+          <a href="/z-tour/">Z-Tour travel explorer ↗</a>
         </div>
       </div>
 
