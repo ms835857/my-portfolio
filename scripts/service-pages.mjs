@@ -1,3 +1,4 @@
+import {clientGuide} from './client-guides.mjs'
 import {layout} from './service-layout.mjs'
 import {writeFileSync, readFileSync, readdirSync} from 'node:fs'
 const base='https://ms835857.github.io/my-portfolio/'
@@ -5,17 +6,17 @@ const links=['https://www.instagram.com/dev_handyman/','https://www.facebook.com
 const owner={'@type':'Person','@id':base+'#saad',name:'Muhammad Saad',url:base,brand:{'@type':'Brand',name:'Dev_Handyman',sameAs:links.slice(0,2)},sameAs:links.slice(2)}
 const pages=[
   ['web-development','Small business websites and portfolios','Small Business Web Development & Portfolios',
-   'I build mobile-friendly business websites and portfolios with React and Next.js. I can also repair a contact form or finish an existing design.',
+   'I build small business websites and portfolios with React and Next.js. I also fix contact forms that lose enquiries or fail to send email.',
    'A useful first release','A visitor should be able to see your work, understand the service and contact you from a phone. I start with one page and one action. For a portfolio, that might be a project gallery with a quote request that tells you which project caught their eye.',
    'Z-Tour · university project','I built an interactive travel explorer with React, Three.js and D3.js. Visitors can compare destinations by budget, duration and group size. A business catalogue can use the same filtering approach to make a large selection easier to browse.',
    'Try the 3D travel explorer','https://ms835857.github.io/z-tour/','Send your current URL or a design, the pages you need and the action you want visitors to take.'],
   ['workflow-automation','Workflow automation and API integration','Workflow Automation & API Integration',
-   'I use Python, APIs and webhooks to automate repetitive business tasks, from moving website enquiries into a tracker to preparing weekly reports.',
+   'I connect website forms to CRMs and automate follow-ups and reporting with Python, APIs and webhooks. Try the lead routing checklist below.',
    'One enquiry, one record','A contact form can check required fields, look for duplicates and send the right person an alert. I test what happens if a service is offline or the same request arrives twice. Your team should be able to identify and retry a failed step.',
    'Building a simpler Facebook content manager','I built an interface around the Meta API to simplify routine content management. Setting up the integration was the hardest part. For a new workflow, I first check whether the tools allow the exact action you need before committing to the build.',
    'Explore the Facebook Page bot','./facebook-bot.html','Tell me which two tools you use, what starts the task and where the result should go. A fictional example is enough. Please keep passwords and customer data private.'],
   ['mobile-app-development','Mobile app development for businesses','Mobile App Development for Businesses',
-   'I build mobile apps for everyday business tasks, from managing records to tracking orders. Start with a prototype or get help fixing an existing app.',
+   'I build mobile app prototypes and working apps for bookings, records and order tracking. Test a customer journey or fix a feature in an existing app.',
    'A first version you can test','For an order tracker, I start with one complete journey. Sign in, place a test order and check its status from another session. Then I test a second account to make sure the first customer’s order stays private.',
    'KisanSaathi · university project','I contributed to a bilingual farming app in English and Urdu. The Flutter prototype combines farm records, expenses and a Firebase store. I checked that two accounts saw separate order histories. The checkout is a prototype and does not process payments.',
    'Browse my project portfolio','./','Describe the main task, who uses it, the devices you need to support and whether you have an existing backend.']
@@ -71,6 +72,7 @@ for(const [slug,service,pageTitle,desc,step,how,work,proof,label,demo,brief] of 
  const tags=meta(path,pageTitle+' | Dev_Handyman',desc,{'@type':'Service',name:service,serviceType:service,description:desc,provider:owner})
  const body=`<div class="pair" id="work"><section><small>Example scope</small><h2>${step}</h2><p>${how}</p><p>${related[slug]}</p></section>
  <section><small>Related work</small><h2>${work}</h2><p>${proof}</p><a href="${demo}">${label} ↗</a></section></div>
+ ${clientGuide(slug)}
  <section class="questions"><h2>Before we start</h2>
  ${questions[slug].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`
  writeFileSync('dist/'+path,layout(slug,tags,desc,body,brief,menu(slug)))

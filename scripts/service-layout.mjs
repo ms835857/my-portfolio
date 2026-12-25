@@ -66,7 +66,8 @@ export function layout(slug,tags,desc,body,brief,menu){
  <h1>${title} <br><em>${accent}</em></h1><p>${desc}</p>
  <div class="actions"><a class="primary" href="${bot?'#example':'#contact'}">${bot?'Try the demo':'Request a quote'} ↗</a><a href="${bot?'#contact':'#work'}">${bot?'Discuss a project':'See an example'} ↓</a></div></div>
  ${art(slug)}</div>
- <section id="scope"><h2>${question}</h2><div class="grid">${cards.map(([label,text],i)=>`<article><small>0${i+1}</small><h3>${label}</h3><p>${text}</p></article>`).join('')}</div></section>
+ <section id="scope"><h2>${question}</h2>
+ ${bot?'':`<p><a href="#${slug==='workflow-automation'?'lead-checklist':'project-checklist'}">Try the ${slug==='workflow-automation'?'lead routing':slug==='web-development'?'contact form repair':'app prototype'} checklist ↓</a></p>`}<div class="grid">${cards.map(([label,text],i)=>`<article><small>0${i+1}</small><h3>${label}</h3><p>${text}</p></article>`).join('')}</div></section>
  ${body}
  <section class="brief" id="contact"><div class="tag">Remote projects worldwide</div><h2>Request a project estimate</h2><p>${brief}</p>
  <p><b>What affects the estimate?</b> ${prompt}</p><p><b>Suggested handover</b> · ${handover}</p>

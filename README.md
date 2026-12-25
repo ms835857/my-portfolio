@@ -1,16 +1,16 @@
-# React + Vite
+# Muhammad Saad · Dev_Handyman
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[Explore my portfolio](https://ms835857.github.io/my-portfolio/) for small business websites, mobile apps and workflow automation.
 
-Currently, two official plugins are available:
+## Practical project checklists
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [Contact form repair](https://ms835857.github.io/my-portfolio/web-development.html#project-checklist) follows a test message from a phone to the inbox.
+- [Website form to CRM](https://ms835857.github.io/my-portfolio/workflow-automation.html#lead-checklist) covers duplicate submissions, repeat customers and retries.
+- [Mobile app prototype testing](https://ms835857.github.io/my-portfolio/mobile-app-development.html#project-checklist) helps decide when a working build is needed.
+- [Facebook Page Bot](https://ms835857.github.io/my-portfolio/facebook-bot.html) is a personal project in development. Try a simulated draft approval without connecting Facebook.
 
-## React Compiler
+## Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Run `npm ci`, then `npm run build` and `npm run preview`. Open the displayed URL under `/my-portfolio/`. The production build generates the static service pages and both sitemaps after Vite builds the React homepage. Use `npm run dev` for homepage development.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Edit the service copy in `scripts/service-pages.mjs`, the checklists in `scripts/client-guides.mjs` and the shared layout in `scripts/service-layout.mjs`. Check the demo and motion controls on mobile and desktop before publishing.
