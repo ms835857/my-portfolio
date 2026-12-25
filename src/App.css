@@ -1245,3 +1245,7 @@ article,
   .world-back .carousel-controls {top:26%}
   .world-back .feature-grid {grid-template-columns:minmax(0,1fr)}
 }
+.hero-landing .hero-badge-tag {text-transform:none}
+.service-page {color:#ffcf78;font-size:.9rem;margin-top:10px;text-decoration:underline;text-underline-offset:4px}
+.service-page:hover,.service-page:focus-visible{color:white}
+.sidebar .social-list{flex-wrap:wrap}

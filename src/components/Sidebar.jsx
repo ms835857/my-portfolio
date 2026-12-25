@@ -17,9 +17,9 @@ const Sidebar = ({ isProjectMode, projects, activeProjectIndex, onProjectSelect,
         </figure>
 
         <div className="info-content">
-          <h1 className="name" title={isProjectMode ? activeProject?.title : "Muhammad Saad"}>
+          <p className="name" title={isProjectMode ? activeProject?.title : "Muhammad Saad"}>
             {isProjectMode ? activeProject?.title : "Muhammad Saad"}
-          </h1>
+          </p>
           <p className="title">{isProjectMode ? activeProject?.category : "Full Stack Developer"}</p>
 
           {!isProjectMode && onDomainChange && (
@@ -104,6 +104,8 @@ const Sidebar = ({ isProjectMode, projects, activeProjectIndex, onProjectSelect,
           <>
             <div className="separator"></div>
             <ul className="social-list">
+              <li className="social-item"><a className="social-link" aria-label="Dev_Handyman on Instagram" href="https://www.instagram.com/dev_handyman/"><ion-icon name="logo-instagram"></ion-icon></a></li>
+              <li className="social-item"><a className="social-link" aria-label="DevHandyman on Facebook" href="https://www.facebook.com/profile.php?id=61597915295888"><ion-icon name="logo-facebook"></ion-icon></a></li>
               <li className="social-item">
                 <a href="https://www.linkedin.com/in/muhammad-saad-webdev/" target="_blank" rel="noopener noreferrer" className="social-link" title="LinkedIn"><ion-icon name="logo-linkedin"></ion-icon></a>
               </li>

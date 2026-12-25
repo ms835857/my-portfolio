@@ -111,7 +111,7 @@ const ProjectDetailView = ({ project, onReturn }) => {
         )}
 
         <div className="detail-header-cinematic">
-          <h1 className="detail-title-large">{project.title}</h1>
+          <h2 className="detail-title-large">{project.title}</h2>
           <div className="detail-stats-bar">
             <div className="stat-item">Role: <span className="stat-value">{project.role}</span></div>
             <div className="stat-item">Status / timeline <span className="stat-value">{project.timeline}</span></div>

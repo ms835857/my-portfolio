@@ -56,9 +56,9 @@ const About = ({ activeDomain = 'all' }) => {
   }, { dependencies: [activeDomain], revertOnUpdate: true });
 
   const services = [
-    {title:'Websites and dashboards',text:'Build a responsive React interface, add a lead form or repair a broken checkout.',icon:'./assets/images/icon-design.svg',category:'dev'},
-    {title:'Mobile apps',text:'Turn a single workflow into a Flutter app with sign-in, cloud data and a testable Android build.',icon:'./assets/images/icon-app.svg',category:'dev'},
-    {title:'Python automation',text:'Move data between files, APIs and reports. Flag unexpected records so you can review them.',icon:'./assets/images/icon-dev.svg',category:'dev'},
+    {title:'Business websites and portfolios',url:'./web-development.html',text:'Build a responsive React interface, add a lead form or repair a broken checkout.',icon:'./assets/images/icon-design.svg',category:'dev'},
+    {title:'Mobile app development',url:'./mobile-app-development.html',text:'Build a mobile app around the task your customers need most, from signing in to tracking an order.',icon:'./assets/images/icon-app.svg',category:'dev'},
+    {title:'Python automation',url:'./workflow-automation.html',text:'Move data between files, APIs and reports. Flag unexpected records so you can review them.',icon:'./assets/images/icon-dev.svg',category:'dev'},
     {title:'Integration and repair',text:'Trace a failing request across the interface and backend, then add a test for the fix.',icon:'./assets/images/icon-dev.svg',category:'dev'},
     {title:'Sales workflows',text:'Map how inquiries reach your team and design a follow-up process around the tools you already use.',icon:'./assets/images/icon-app.svg',category:'sales'}
   ];
@@ -82,12 +82,12 @@ const About = ({ activeDomain = 'all' }) => {
     <div className="about" ref={containerRef}>
       {/* 1. HERO SECTION */}
       <header className="hero-landing" ref={heroRef}>
-        <div className="hero-badge-tag">Muhammad Saad · Freelance developer</div>
+        <div className="hero-badge-tag">Muhammad Saad · Dev_Handyman</div>
         <h1 className="h1 hero-main-title">
-          Websites, mobile apps and everyday automation
+          Websites, mobile apps and workflow automation
         </h1>
         <p className="hero-subheadline">
-          I build with <strong>React, Flutter and Python.</strong> Show me a task you repeat, a feature you need or a bug that blocks your customers.
+          I help small businesses and agencies launch websites, build mobile apps and automate repetitive work with Python. <strong>Available for remote projects worldwide.</strong>
         </p>
         <div className="hero-cta-group">
           <button className="btn-hero-primary" onClick={() => scrollToSection('portfolio')}>
@@ -103,7 +103,7 @@ const About = ({ activeDomain = 'all' }) => {
 
       {/* 2. ABOUT / INTRO SECTION */}
       <div className="about-intro-block" ref={textRef} style={{ marginBottom: '40px' }}>
-        <h3 className="h3 service-title">Try a project</h3>
+        <h2 className="h3 service-title">Try a project</h2>
         <div className="demo-links">
           <a href="./load-planner.html">Freight calculator ↗</a>
           <a href="/z-tour/">Z-Tour travel explorer ↗</a>
@@ -112,7 +112,7 @@ const About = ({ activeDomain = 'all' }) => {
 
       {/* 3. ENGINEERED SOLUTIONS */}
       <div className="service" ref={servicesRef}>
-        <h3 className="h3 service-title">How I can help</h3>
+        <h2 className="h3 service-title">How I can help</h2>
         <ul className="service-list">
           {filteredServices.map((service, index) => (
             <li key={index} className="service-item">
@@ -120,8 +120,9 @@ const About = ({ activeDomain = 'all' }) => {
                 <img src={service.icon} alt={service.title} width="40" />
               </div>
               <div className="service-content-box">
-                <h4 className="h4 service-item-title">{service.title}</h4>
+                <h3 className="h4 service-item-title">{service.title}</h3>
                 <p className="service-item-text">{service.text}</p>
+                {service.url && <a className="service-page" href={service.url}>Explore {service.title} →</a>}
               </div>
             </li>
           ))}
@@ -130,12 +131,12 @@ const About = ({ activeDomain = 'all' }) => {
 
       {/* 4. WHY WORK WITH ME */}
       <div className="why-work-with-me" ref={whyWorkRef} style={{ marginTop: '40px' }}>
-        <h3 className="h3 service-title">Working together</h3>
+        <h2 className="h3 service-title">Working together</h2>
         <ul className="why-list" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '20px', padding: 0 }}>
           {whyWorkWithMe.map((item, index) => (
             <li key={index} className="why-card content-card" style={{ padding: '24px', background: 'var(--border-gradient-onyx)', borderRadius: '16px', border: '1px solid var(--jet)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                <h4 className="h4" style={{ color: 'var(--white-2)', fontSize: '1.1rem' }}>{item.title}</h4>
+                <h3 className="h4" style={{ color: 'var(--white-2)', fontSize: '1.1rem' }}>{item.title}</h3>
                 <span className="service-badge" style={{ background: 'rgba(245,158,11,0.15)', color: 'var(--orange-yellow-crayola)', fontSize: '0.75rem', padding: '4px 10px', borderRadius: '20px' }}>{item.badge}</span>
               </div>
               <p className="service-item-text" style={{ fontSize: '0.9rem', color: 'var(--light-gray-70)', lineHeight: '1.6' }}>

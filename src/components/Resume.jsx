@@ -73,7 +73,7 @@ const Resume = ({ activeDomain = 'all' }) => {
   }, { dependencies: [activeDomain], revertOnUpdate: true }); // Re-run animations when activeDomain changes
 
   const education = [
-    { title: 'Air University Islamabad', duration: '2024 — ongoing', text: 'Studying Computer Science in Air University Islamabad, developing my skills in programming, software development, and web technologies.', category: 'dev' },
+    { title: 'Air University Islamabad', duration: '2024 — ongoing', text: 'BS Computer Science, expected 2028. Coursework includes software development and web technologies.', category: 'dev' },
     { title: 'Air Base Inter College Sargodha', duration: '2019 — 2021', text: 'Completed high school studies at ABICS and gained general knowledge about which field to choose moving forward.', category: 'both' },
     { title: 'Air Base Inter College Sargodha', duration: '2017 — 2019', text: 'Completed junior school from ABICS developing foundation in basic subjects.', category: 'both' }
   ];
