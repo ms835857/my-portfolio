@@ -176,7 +176,7 @@ const ProjectDetailView = ({ project, onReturn }) => {
           <div className="detail-links" style={{ justifyContent: 'center', gap: '20px' }}>
             {project.links.live && project.links.live !== '#' && (
               <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="btn-link large" style={{ padding: '15px 30px', borderRadius: '30px' }}>
-                <ion-icon name="globe-outline"></ion-icon> Live Demo
+                <ion-icon name="globe-outline"></ion-icon> {project.links.label || 'Live Demo'}
               </a>
             )}
             {project.links.github && project.links.github !== '#' && (

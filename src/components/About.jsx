@@ -103,9 +103,9 @@ const About = ({ activeDomain = 'all' }) => {
 
       {/* 2. ABOUT / INTRO SECTION */}
       <div className="about-intro-block" ref={textRef} style={{ marginBottom: '40px' }}>
-        <h2 className="h3 service-title">Try a project</h2>
+        <h2 className="h3 service-title">Explore my projects</h2>
         <div className="demo-links">
-          <a href="./load-planner.html">Freight calculator ↗</a>
+          <a href="./facebook-bot.html">Facebook Page bot · In development ↗</a>
           <a href="/z-tour/">Z-Tour travel explorer ↗</a>
         </div>
       </div>

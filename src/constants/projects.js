@@ -40,41 +40,42 @@ export const projects = [
   }
 },
 {
-  "title": "Freight load planner",
+  "title": "Facebook Page Bot",
   "domainCategory": "dev",
   "projectType": "personal projects",
   "category": "personal projects",
-  "img": "./assets/images/load-preview.jpg",
+  "img": "./assets/images/facebook-bot.svg",
   "media": [
-    "./assets/images/load-preview.jpg"
+    "./assets/images/facebook-bot.svg"
   ],
   "featured": true,
-  "badge": "Interactive tool",
-  "role": "Web developer",
-  "timeline": "Working demo",
-  "description": "See how empty miles, tolls and fees affect a load offer.",
+  "badge": "In development",
+  "role": "Developer",
+  "timeline": "Work in progress",
+  "description": "A workspace for reviewing drafts and scheduling content across Facebook Pages. Still in development.",
   "challenge": {
     "paragraphs": [
-      "A rate based only on loaded miles hides the cost of reaching pickup."
+      "I wanted a simpler way to manage Facebook content. Switching between Pages made it hard to tell which drafts were approved and which posts Meta had actually scheduled."
     ]
   },
   "solution": {
     "paragraphs": [
-      "The calculator includes empty miles, itemizes costs and exports a CSV for comparing offers. Inputs stay in the browser."
+      "I built a separate workspace for each Page using Python and the Meta Graph API. Each workspace has its own media, calendar and approval history. New Pages start paused so I can test changes before enabling publishing."
     ]
   },
   "keyFeatures": [
-    "Live balance and gross per mile",
-    "Input checks and sample reset",
-    "CSV export"
+    "Separate drafts and media for each Facebook Page",
+    "Human approval before scheduling",
+    "Dry runs to check a post without publishing it"
   ],
   "techStack": [
-    "JavaScript",
-    "HTML",
-    "CSS"
+    "Python",
+    "React",
+    "Meta Graph API"
   ],
   "links": {
-    "live": "./load-planner.html",
+    "live": "./facebook-bot.html",
+    "label": "Explore the workflow",
     "github": ""
   }
 },

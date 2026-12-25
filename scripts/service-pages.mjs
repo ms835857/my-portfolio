@@ -12,7 +12,7 @@ const pages=[
    'I use Python, APIs and webhooks to automate repetitive business tasks, from moving website enquiries into a tracker to preparing weekly reports.',
    'One enquiry, one record','A contact form can check required fields, look for duplicates and send the right person an alert. I test what happens if a service is offline or the same request arrives twice. Your team should be able to identify and retry a failed step.',
    'Building a simpler Facebook content manager','I built an interface around the Meta API to simplify routine content management. Setting up the integration was the hardest part. For a new workflow, I first check whether the tools allow the exact action you need before committing to the build.',
-   'Try my freight calculation tool','./load-planner.html','Tell me which two tools you use, what starts the task and where the result should go. A fictional example is enough. Please keep passwords and customer data private.'],
+   'Explore the Facebook Page bot','./facebook-bot.html','Tell me which two tools you use, what starts the task and where the result should go. A fictional example is enough. Please keep passwords and customer data private.'],
   ['mobile-app-development','Mobile app development','What does your customer need to do on a phone?',
    'I build mobile apps for everyday business tasks, from managing records to tracking orders. Start with a prototype or get help fixing an existing app.',
    'A first version you can test','For an order tracker, I start with one complete journey. Sign in, place a test order and check its status from another session. Then I test a second account to make sure the first customer’s order stays private.',
@@ -53,5 +53,11 @@ ${tags}<link rel="stylesheet" href="./services.css"></head>
 <a href="mailto:ms835857@gmail.com?subject=${encodeURIComponent(service)}">Email Muhammad Saad</a> · <a href="${links[0]}">Instagram</a></section>
 </main><footer><a href="./">Portfolio</a> ${menu}</footer></body></html>`)
 }
-const paths=['',...pages.map(([slug])=>slug+'.html'),'load-planner.html']
+const paths=['',...pages.map(([slug])=>slug+'.html'),'facebook-bot.html']
 writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+paths.map(s=>'  <url><loc>'+base+s+'</loc></url>').join('\n')+'\n</urlset>\n')
+
+const botTitle = 'Facebook Page Bot | Dev_Handyman'
+const botTags = meta('facebook-bot.html', botTitle,
+ 'Explore Muhammad Saad’s Facebook Page bot, a work in progress for reviewing drafts and planning posts across Pages. Try a simulated approval with sample data.',
+ {'@type':'CreativeWork',name:'Facebook Page Bot',creativeWorkStatus:'In development',author:owner})
+writeFileSync('dist/facebook-bot.html', readFileSync('scripts/facebook-bot.template.html','utf8').replace('<!-- metadata -->',botTags))
