@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facebook Page Bot | Dev_Handyman</title>
+<meta name="description" content="Explore Muhammad Saad’s Facebook Page bot, a work in progress for reviewing drafts and planning posts across Pages. Try a simulated approval with sample data.">
+<link rel="canonical" href="https://ms835857.github.io/my-portfolio/facebook-bot.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dev_Handyman">
+<meta property="og:title" content="Facebook Page Bot | Dev_Handyman">
+<meta property="og:description" content="Explore Muhammad Saad’s Facebook Page bot, a work in progress for reviewing drafts and planning posts across Pages. Try a simulated approval with sample data.">
+<meta property="og:url" content="https://ms835857.github.io/my-portfolio/facebook-bot.html">
+<meta property="og:image" content="https://ms835857.github.io/my-portfolio/dev-handyman.png">
+<meta property="og:image:alt" content="Dev_Handyman by Muhammad Saad — Websites, mobile apps and automation">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","url":"https://ms835857.github.io/my-portfolio/facebook-bot.html","@type":"CreativeWork","name":"Facebook Page Bot","creativeWorkStatus":"In development","author":{"@type":"Person","@id":"https://ms835857.github.io/my-portfolio/#saad","name":"Muhammad Saad","url":"https://ms835857.github.io/my-portfolio/","brand":{"@type":"Brand","name":"Dev_Handyman","sameAs":["https://www.instagram.com/dev_handyman/","https://www.facebook.com/profile.php?id=61597915295888"]},"sameAs":["https://www.linkedin.com/in/muhammad-saad-webdev/","https://github.com/ms835857"]}}</script>
+<link rel="stylesheet" href="./services.css">
+<style>
+.tag{color:#65efc4}h1{margin-top:.1em}img{display:block;width:100%;height:auto;border-radius:18px}
+button{border:1px solid #758191;color:white;background:transparent;font:inherit;font-weight:600;padding:.55em 1em;border-radius:10px;cursor:pointer}
+button:hover,button:focus-visible{border-color:#65efc4}
+button[aria-pressed=true],#next{background:#65efc4;color:#092236;border-color:transparent}
+.actions{display:flex;gap:12px;flex-wrap:wrap}#status{color:#65efc4;font-weight:650}
+blockquote{margin:1.3rem 0;padding-left:1rem;border-left:3px solid #758191}
+</style>
+</head>
+<body>
+<header><a href="./">Dev_Handyman</a><span>Muhammad Saad</span></header>
+<main>
+<p class="tag">Personal project · In development</p>
+<h1>Facebook Page Bot</h1>
+<p class="intro">I’m building a simpler way to plan Facebook posts across multiple Pages. Each Page has its own calendar, drafts and approvals, so I can see which posts still need a decision.</p>
+<img src="./assets/images/facebook-bot.svg" width="1000" height="640" alt="Illustration of three sample calendar entries at draft, review and approval stages">
+<section>
+<h2>Approval and scheduling are separate decisions</h2>
+<p>When I used Meta Business Suite, I kept switching screens to check what was ready to publish. I wanted a calendar that made one distinction clear. Approving a draft means its content is ready. Scheduling means Meta has accepted it for a particular time.</p>
+<p>I built the workspace with Python, React and the Meta Graph API. Getting Page access configured was my first hurdle. New workspaces start paused with dry runs enabled so I can check the destination before allowing any live action.</p>
+</section>
+<section class="brief" id="example" hidden>
+<h2>Try a sample review</h2>
+<p>Approve a draft, then switch Pages. Each one keeps its own progress. This simulation stays in your browser and never sends anything to Facebook.</p>
+<div class="actions"><button aria-pressed="true" data-page="0">Oak Studio</button><button aria-pressed="false" data-page="1">Cedar Books</button></div>
+<div aria-live="polite"><blockquote id="draft"></blockquote><p id="status"></p></div>
+<div class="actions"><button id="next"></button><button id="reset">Reset both drafts</button></div>
+</section>
+<section><h2>What I’m still improving</h2>
+<p>I’m working on clearer feedback when a Page connection needs attention and an easier review process on a phone. Some media still needs a manual handoff. The example above illustrates the approval flow, and the full product is still in development.</p></section>
+<section><h2>Which step slows your team down?</h2>
+<p>Tell me how your team prepares content, who signs off and which tools you already use. I can help you scope a smaller, repeatable workflow.</p>
+<a href="./workflow-automation.html">Explore workflow automation and API integration</a> · <a href="mailto:ms835857@gmail.com?subject=Content%20workflow">Email Saad</a></section>
+</main>
+<footer><a href="./">Portfolio</a><a href="./web-development.html">Business websites</a><a href="./mobile-app-development.html">Mobile apps</a></footer>
+<script>
+const byId = id => document.getElementById(id)
+const drafts = ['Our pottery workshop opens on Saturday. Bring an apron and we’ll supply the clay.', 'The book club meets on Wednesday at six. Bring a favourite short story.']
+const states = ['Draft · Waiting for review','In review · Awaiting approval','Approved · No publishing time set','Dry run complete · Nothing was scheduled or published']
+const actions = ['Send for review','Approve draft','Simulate scheduling','Start over']
+const progress = [0, 0]
+let active = 0
+function render() {
+  document.querySelectorAll('[data-page]').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===active)))
+  byId('draft').textContent = drafts[active]
+  byId('status').textContent = states[progress[active]]
+  byId('next').textContent = actions[progress[active]]
+}
+document.querySelectorAll('[data-page]').forEach((button,i)=>button.onclick=()=>{active=i;render()})
+byId('next').onclick=()=>{progress[active]=(progress[active]+1)%states.length;render()}
+byId('reset').onclick=()=>{progress.fill(0);render()}
+render()
+byId('example').hidden=false
+</script>
+</body></html>
