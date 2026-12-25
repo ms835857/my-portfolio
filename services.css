@@ -91,3 +91,16 @@ footer{border-top:1px solid var(--line);padding-bottom:44px}
  footer{align-items:start;flex-direction:column}
 }
 @media(max-width:365px){.brand img{display:none}}
+
+/* Reserve the animation control's space before deferred JS runs. */
+#motion[hidden]{display:block;visibility:hidden}
+.guide{max-width:850px;margin-inline:auto}
+.guide fieldset{border:1px solid var(--line);border-radius:18px;background:#181819eb;padding:12px 24px;min-width:0}
+.guide legend{color:var(--gold);font-weight:600;padding:0 8px}
+.guide fieldset div{display:flex;gap:14px;padding:14px 0;align-items:flex-start}
+.guide fieldset div+div{border-top:1px solid var(--line)}
+.guide input{flex:none;width:20px;height:20px;accent-color:var(--gold);margin:4px 0 0}
+.guide label,.guide input{cursor:pointer}
+.guide input:checked+label{color:#ffda91}
+.guide p:last-child{font-size:15px}
+@media(max-width:480px){.guide fieldset{padding:10px 14px}.guide label{font-size:14px}}

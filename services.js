@@ -4,12 +4,17 @@ const canvas = document.querySelector('canvas')
 const ctx = canvas.getContext('2d')
 const motion = document.querySelector('#motion')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const stars = Array.from({length:110}, () => ({
+const stars = []
+const makeStar = () => ({
   x:Math.random()-.5, y:Math.random()-.5, z:Math.random(), phase:Math.random()*6.28
-}))
+})
 let paused = reduced.matches, visible = true, frame, last = 0, elapsed = 0
 let x = 0, y = 0, tiltX = 0, tiltY = 0
 function resize(){
+  // Scale the pairwise line checks to the visible area.
+  const count = Math.min(110, Math.max(46, Math.round(innerWidth / 8)))
+  while (stars.length < count) stars.push(makeStar())
+  stars.length = count
   canvas.width = innerWidth
   canvas.height = innerHeight
   draw()
