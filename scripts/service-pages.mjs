@@ -1,3 +1,4 @@
+import {layout} from './service-layout.mjs'
 import {writeFileSync, readFileSync, readdirSync} from 'node:fs'
 const base='https://ms835857.github.io/my-portfolio/'
 const links=['https://www.instagram.com/dev_handyman/','https://www.facebook.com/profile.php?id=61597915295888','https://www.linkedin.com/in/muhammad-saad-webdev/','https://github.com/ms835857']
@@ -59,28 +60,23 @@ const home=readFileSync('dist/index.html','utf8')
 const title=home.match(/<title>(.+?)<\/title>/)[1]
 const desc=home.match(/<meta name="description" content="([^"]+)"/)[1]
 writeFileSync('dist/index.html',home.replace(/<title>[\s\S]*?<meta name="description"[^>]*>/,meta('',title,desc,{'@type':'ProfilePage',name:title,mainEntity:owner})))
-for(const [slug,service,headline,desc,step,how,work,proof,label,demo,brief] of pages){
+for(const [slug,service,,desc,step,how,work,proof,label,demo,brief] of pages){
  const path=slug+'.html'
  const tags=meta(path,service+' | Dev_Handyman',desc,{'@type':'Service',name:service,description:desc,provider:owner})
- writeFileSync('dist/'+path,`<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-${tags}<link rel="stylesheet" href="./services.css"></head>
-<body><header><a href="./">Dev_Handyman</a> <span>Muhammad Saad</span></header>
-<main><p class="tag"><a href="./">Dev_Handyman</a> / ${service}</p><h1>${headline}</h1><p class="intro">${desc}</p>
-<section><h2>${step}</h2><p>${how}</p></section>
-<section><h2>${work}</h2><p>${proof}</p><a href="${demo}">${label} ↗</a></section>
-<section class="questions"><h2>Before we start</h2>
-${questions[slug].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
-</section>
-<section class="brief"><h2>Request a project estimate</h2><p>${brief}</p>
-<a href="mailto:ms835857@gmail.com?subject=${encodeURIComponent(service)}">Email Muhammad Saad</a> · <a href="${links[0]}">Instagram</a></section>
-</main><footer><a href="./">Portfolio</a> ${menu(slug)}</footer></body></html>`)
+ const body=`<div class="pair" id="work"><section><small>Example scope</small><h2>${step}</h2><p>${how}</p></section>
+ <section><small>Related work</small><h2>${work}</h2><p>${proof}</p><a href="${demo}">${label} ↗</a></section></div>
+ <section class="questions"><h2>Before we start</h2>
+ ${questions[slug].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`
+ writeFileSync('dist/'+path,layout(slug,tags,desc,body,brief,menu(slug)))
 }
 const botTitle = 'Facebook Page Bot for Content Scheduling | Dev_Handyman'
 const botTags = meta('facebook-bot.html', botTitle,
  'Explore Muhammad Saad’s Facebook Page bot, a work in progress for reviewing drafts and planning posts across Pages. Try a simulated approval with sample data.',
  {'@type':'CreativeWork',name:'Facebook Page Bot',creativeWorkStatus:'In development',author:owner})
-writeFileSync('dist/facebook-bot.html', readFileSync('scripts/facebook-bot.template.html','utf8').replace('<!-- metadata -->',botTags))
+writeFileSync('dist/facebook-bot.html',layout('facebook-bot',botTags,
+ 'I’m building a simpler way to plan posts across multiple Facebook Pages. Try reviewing a draft and switching between brands without connecting an account.',
+ readFileSync('scripts/facebook-bot.template.html','utf8'),
+ 'Tell me which step slows your team down. A fictional example is enough. Keep passwords and customer details private.',menu('facebook-bot')))
 
 // Only include public HTML pages that explicitly declare their own canonical URL.
 const urls = []
