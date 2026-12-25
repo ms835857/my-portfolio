@@ -1,9 +1,6 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Facebook Page Bot for Content Scheduling | Dev_Handyman</title>
+<!doctype html><html lang="en"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Facebook Page Bot for Content Scheduling | Dev_Handyman</title>
 <meta name="description" content="Explore Muhammad Saad’s Facebook Page bot, a work in progress for reviewing drafts and planning posts across Pages. Try a simulated approval with sample data.">
 <link rel="canonical" href="https://ms835857.github.io/my-portfolio/facebook-bot.html">
 <link rel="icon" href="./favicon-brand.svg" type="image/svg+xml">
@@ -16,43 +13,36 @@
 <meta property="og:image:alt" content="Dev_Handyman by Muhammad Saad — Websites, mobile apps and automation">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"url":"https://ms835857.github.io/my-portfolio/facebook-bot.html","@type":"CreativeWork","name":"Facebook Page Bot","creativeWorkStatus":"In development","author":{"@type":"Person","@id":"https://ms835857.github.io/my-portfolio/#saad","name":"Muhammad Saad","url":"https://ms835857.github.io/my-portfolio/","brand":{"@type":"Brand","name":"Dev_Handyman","sameAs":["https://www.instagram.com/dev_handyman/","https://www.facebook.com/profile.php?id=61597915295888"]},"sameAs":["https://www.linkedin.com/in/muhammad-saad-webdev/","https://github.com/ms835857"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dev_Handyman","item":"https://ms835857.github.io/my-portfolio/"},{"@type":"ListItem","position":2,"name":"Facebook Page Bot","item":"https://ms835857.github.io/my-portfolio/facebook-bot.html"}]}]}</script>
-<link rel="stylesheet" href="./services.css">
-<style>
-.tag{color:#65efc4}h1{margin-top:.1em}img{display:block;width:100%;height:auto;border-radius:18px}
-button{border:1px solid #758191;color:white;background:transparent;font:inherit;font-weight:600;padding:.55em 1em;border-radius:10px;cursor:pointer}
-button:hover,button:focus-visible{border-color:#65efc4}
-button[aria-pressed=true],#next{background:#65efc4;color:#092236;border-color:transparent}
-.actions{display:flex;gap:12px;flex-wrap:wrap}#status{color:#65efc4;font-weight:650}
-blockquote{margin:1.3rem 0;padding-left:1rem;border-left:3px solid #758191}
-</style>
-</head>
-<body>
-<header><a href="./">Dev_Handyman</a><span>Muhammad Saad</span></header>
-<main>
-<p class="tag"><a href="./">Dev_Handyman</a> / Facebook Page Bot · In development</p>
-<h1>Facebook Page Bot</h1>
-<p class="intro">I’m building a simpler way to plan Facebook posts across multiple Pages. Each Page has its own calendar, drafts and approvals, so I can see which posts still need a decision.</p>
-<img src="./assets/images/facebook-bot.svg" width="1000" height="640" alt="Illustration of three sample calendar entries at draft, review and approval stages">
-<section>
-<h2>Approval and scheduling are separate decisions</h2>
-<p>When I used Meta Business Suite, I kept switching screens to check what was ready to publish. I wanted a calendar that made one distinction clear. Approving a draft means its content is ready. Scheduling means Meta has accepted it for a particular time.</p>
-<p>I built the workspace with Python, React and the Meta Graph API. Getting Page access configured was my first hurdle. New workspaces start paused with dry runs enabled so I can check the destination before allowing any live action.</p>
-</section>
-<section class="brief" id="example" hidden>
+ <link rel="stylesheet" href="./services.css">
+ <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+ <script defer src="./services.js"></script></head><body>
+ <canvas aria-hidden="true"></canvas>
+ <header><a class="brand" href="./"><img src="./assets/images/my-avatar.png" alt=""><span>Dev_Handyman<small>Muhammad Saad</small></span></a>
+ <nav><a href="./">Portfolio</a><a href="#scope">Scope</a><a href="#contact">Contact</a></nav>
+ <button id="motion" hidden aria-label="Pause animation">Ⅱ</button></header>
+ <main><div class="hero"><div><div class="tag">Case study · In development</div>
+ <h1>Facebook<br><em>Page Bot</em></h1><p>I’m building a simpler way to plan posts across multiple Facebook Pages. Try reviewing a draft and switching between brands without connecting an account.</p>
+ <div class="actions"><a class="primary" href="#example">Try the demo ↗</a><a href="#contact">Discuss a project ↓</a></div></div>
+ <div class="scene" aria-hidden="true"><div class="model">
+ <div class="panel calendar"><strong>Post calendar</strong><div class="days"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span></div></div>
+ <div class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Draft approved</div>
+ </div></div></div>
+ <section id="scope"><h2>How a team can review posts</h2><div class="grid"><article><small>01</small><h3>Choose a Page</h3><p>Start in the right workspace. Each brand has its own drafts and calendar so a reviewer can focus on one client at a time.</p></article><article><small>02</small><h3>Review the copy</h3><p>Read the draft in context and approve it. A team can agree on the wording before choosing a publishing time.</p></article><article><small>03</small><h3>Check the schedule</h3><p>Check the destination and time separately. The sample below stops at a dry run so you can test the process safely.</p></article></div></section>
+ <section class="brief" id="example" hidden>
 <h2>Try a sample review</h2>
 <p>Approve a draft, then switch Pages. Each one keeps its own progress. This simulation stays in your browser and never sends anything to Facebook.</p>
 <div class="actions"><button aria-pressed="true" data-page="0">Oak Studio</button><button aria-pressed="false" data-page="1">Cedar Books</button></div>
 <div aria-live="polite"><blockquote id="draft"></blockquote><p id="status"></p></div>
 <div class="actions"><button id="next"></button><button id="reset">Reset both drafts</button></div>
 </section>
+<div class="pair"><section>
+<h2>Approval and scheduling are separate decisions</h2>
+<p>When I used Meta Business Suite, I kept switching screens to check what was ready to publish. I wanted a calendar that made one distinction clear. Approving a draft means its content is ready. Scheduling means Meta has accepted it for a particular time.</p>
+<p>I built the workspace with Python, React and the Meta Graph API. Getting Page access configured was my first hurdle. New workspaces start paused with dry runs enabled so I can check the destination before allowing any live action.</p>
+</section>
 <section><h2>What I’m still improving</h2>
 <p>I’m working on clearer feedback when a Page connection needs attention and an easier review process on a phone. Some media still needs a manual handoff. The example above illustrates the approval flow, and the full product is still in development.</p></section>
-<section><h2>Which step slows your team down?</h2>
-<p>Tell me how your team prepares content, who signs off and which tools you already use. I can help you scope a smaller, repeatable workflow.</p>
-<a href="./workflow-automation.html">Explore workflow automation and API integration</a> · <a href="mailto:ms835857@gmail.com?subject=Content%20workflow">Email Saad</a></section>
-</main>
-<footer><a href="./">Portfolio</a><a href="./web-development.html">Business websites</a><a href="./mobile-app-development.html">Mobile apps</a></footer>
-<script>
+</div><script>
 const byId = id => document.getElementById(id)
 const drafts = ['Our pottery workshop opens on Saturday. Bring an apron and we’ll supply the clay.', 'The book club meets on Wednesday at six. Bring a favourite short story.']
 const states = ['Draft · Waiting for review','In review · Awaiting approval','Approved · No publishing time set','Dry run complete · Nothing was scheduled or published']
@@ -71,4 +61,9 @@ byId('reset').onclick=()=>{progress.fill(0);render()}
 render()
 byId('example').hidden=false
 </script>
-</body></html>
+
+ <section class="brief" id="contact"><div class="tag">Remote projects worldwide</div><h2>Tell me about your project</h2><p>Tell me which step slows your team down. A fictional example is enough. Keep passwords and customer details private.</p>
+ <p><b>What affects the estimate?</b> Who prepares your content? Who approves it, and how do you track planned posts?</p><p><b>Suggested handover</b> · For a custom workflow, we can start with a sample calendar, reviewer roles and a dry run using fictional posts.</p>
+ <div class="actions"><a class="primary" href="mailto:ms835857@gmail.com?subject=Case%20study%20%C2%B7%20In%20development%20enquiry&body=Hi%20Saad%2C%0A%0AMy%20project%20goal%20is%20%E2%80%A6%0A%0AWho%20prepares%20your%20content%3F%20Who%20approves%20it%2C%20and%20how%20do%20you%20track%20planned%20posts%3F%0A%0AMy%20preferred%20timeline%20is%20%E2%80%A6">Email Muhammad Saad ↗</a><a href="https://www.instagram.com/dev_handyman/">Instagram ↗</a></div>
+ <p>ms835857@gmail.com</p></section></main>
+ <footer><a href="./">Portfolio</a><a href="./web-development.html">Small business websites and portfolios</a> <a href="./workflow-automation.html">Workflow automation and API integration</a> <a href="./mobile-app-development.html">Mobile app development for businesses</a></footer></body></html>
