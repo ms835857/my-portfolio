@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freight load calculator | Muhammad Saad · Dev_Handyman</title>
+<link rel="canonical" href="https://ms835857.github.io/my-portfolio/load-planner.html">
+<meta name="description" content="Compare a freight offer with loaded and empty miles, per-mile costs and dispatch fees. Try this browser-based calculator by Muhammad Saad.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#112b38;background:#eff3f0;font:16px system-ui}main{max-width:1050px;padding:4vw;margin:auto}header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}a{color:inherit}header{font-weight:650}header span,b{letter-spacing:.13em;font-size:12px}h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.05em;margin:44px 0 8px}p{line-height:1.6;margin:0 0 22px}article{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:24px 0}form,aside{border-radius:22px;padding:clamp(20px,3vw,36px)}form{background:white;display:grid;grid-template-columns:1fr 1fr;gap:18px}label{font-weight:600;font-size:14px;min-width:0}input{display:block;width:100%;margin-top:8px;font:inherit;font-size:18px;color:inherit;border:1px solid #b4c6c3;border-radius:9px;padding:12px}aside{background:#10323c;color:white}strong{display:block;font-size:clamp(30px,4vw,48px);letter-spacing:-.04em;color:#a2f5cf;margin:12px 0;overflow-wrap:anywhere}section{border-top:1px solid #49616a;padding:13px 0}button{background:#a2f5cf;color:#10323c;padding:13px 17px;border:0;border-radius:9px;font-weight:700;cursor:pointer}button:disabled{opacity:.5}footer,small{font-size:14px;line-height:1.6}small{display:block;max-width:600px}form button{background:#edf3f0;grid-column:1/-1}@media(max-width:690px){article{grid-template-columns:1fr}main{padding:22px 16px}form{gap:12px}}
+</style></head>
+<body><main>
+<header><a href="./">← Muhammad Saad · Dev_Handyman</a><span>FREIGHT TOOLS / 01</span></header>
+<h1>Is this load worth the trip?</h1>
+<p>Compare a load offer against the cost of driving every mile, including the empty ones.</p>
+<article><form id="inputs">
+<label>Load offer ($)<input name="offer" type="number" value="1850" min="0" step="0.01" required></label>
+<label>Loaded miles<input name="loaded" type="number" value="720" min="1" required></label>
+<label>Empty miles<input name="empty" type="number" value="80" min="0" required></label>
+<label>Cost per mile ($)<input name="cost" type="number" value="1.65" step="0.01" min="0" required></label>
+<label>Extra costs ($)<input name="extras" type="number" value="65" min="0" step="0.01" required></label>
+<label>Dispatch fee (%)<input name="fee" type="number" value="0" min="0" max="100" step="0.01" required></label>
+<button type="reset">Reset example</button></form>
+<aside aria-live="polite"><b>ESTIMATED TRIP BALANCE</b><strong id="balance"></strong>
+<section>All miles <output></output></section><section>Gross per mile <output></output></section><section>Trip costs <output></output></section><section>Dispatch fee <output></output></section>
+<button id="save">Download CSV ↓</button></aside></article>
+<footer><small>Example figures only. Include fuel, driver pay and overhead in your cost per mile. Enter tolls or other one-off charges separately. Your inputs stay in this browser.</small><a href="mailto:ms835857@gmail.com?subject=Custom%20business%20tool">Request a custom tool →</a></footer>
+</main><script>
+const form=document.querySelector('form'), save=document.querySelector('#save')
+const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
+let csv
+function update(){
+  const data=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,Number(v)]))
+  const {offer,loaded,empty,cost,extras,fee}=data
+  const miles=loaded+empty, costs=miles*cost+extras, dispatch=offer*fee/100, balance=offer-costs-dispatch
+  const valid=form.checkValidity() && [balance,offer/miles,miles].every(Number.isFinite)
+  save.disabled=!valid
+  document.querySelector('#balance').textContent=valid?money.format(balance):'Check inputs'
+  const values=[miles,...[offer/miles,costs,dispatch].map(v=>money.format(v))]
+  document.querySelectorAll('output').forEach((el,i)=>el.textContent=valid?values[i]:'—')
+  const record={...data,miles,gross_per_mile:(offer/miles).toFixed(2),costs:costs.toFixed(2),dispatch:dispatch.toFixed(2),balance:balance.toFixed(2)}
+  csv=Object.keys(record).join(',')+'\r\n'+Object.values(record).join(',')
+}
+form.oninput=update
+form.onreset=()=>setTimeout(update,0)
+form.onsubmit=e=>e.preventDefault()
+save.onclick=()=>{
+ const a=document.createElement('a')
+ a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv)
+ a.download='trip.csv'
+ a.click()
+}
+update()
+</script></body></html>
