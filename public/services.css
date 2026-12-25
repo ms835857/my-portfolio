@@ -7,7 +7,7 @@ a:hover,summary:hover{color:white}
 header,footer,nav,.brand,.actions,.chip,.node{display:flex;align-items:center}
 header,footer{justify-content:space-between;padding:24px 0;gap:15px}
 .brand{gap:12px;color:white;font-weight:600;line-height:1.35}
-.brand img{width:46px;border-radius:14px;background:linear-gradient(#444,#303030)}
+.brand img{width:46px;height:auto;border-radius:14px;background:linear-gradient(#444,#303030)}
 small{font-size:13px;color:var(--gold);font-weight:500}
 .brand small{display:block;color:#ccc;font-size:12px}
 nav,#motion{background:#101014;border:1px solid var(--line);border-radius:40px;box-shadow:0 6px 24px #0006}

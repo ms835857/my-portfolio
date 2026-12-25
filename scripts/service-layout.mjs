@@ -4,7 +4,7 @@ const offers = {
     ['Explore your work','A gallery with project details and filters. A visitor can open a project on a phone and ask about similar work.'],
     ['Finish an existing site','Send a page that breaks on mobile or loses enquiries. I’ll reproduce the issue, fix it and share the steps to verify it.']
   ], 'Which pages do you need? Do you already have a domain, copy and images?', 'A page list, a mobile layout and a launch checklist covering links, forms, page titles and search previews.'],
-  'workflow-automation': ['Workflow automation','Connect your tools.','Cut the busywork.', 'Which task keeps coming back?', [
+  'workflow-automation': ['Workflow automation','Workflow automation','& API integration', 'Which task keeps coming back?', [
     ['Capture leads','Move enquiries from your website to a spreadsheet or CRM. We’ll submit one lead twice and check that your team sees a single record.'],
     ['Prepare reports','Combine exports and email a weekly summary. Check the totals against a sample file and see how missing rows are flagged.'],
     ['Route approvals','Send a draft to the right reviewer. Try a rejection, edit the draft and check that the next step waits for approval.']
@@ -53,20 +53,22 @@ export function layout(slug,tags,desc,body,brief,menu){
  return `<!doctype html><html lang="en"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  ${tags}
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link rel="stylesheet" href="./services.css">
  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
  <script defer src="./services.js"></script></head><body>
  <canvas aria-hidden="true"></canvas>
- <header><a class="brand" href="./"><img src="./assets/images/my-avatar.png" alt=""><span>Dev_Handyman<small>Muhammad Saad</small></span></a>
+ <header><a class="brand" href="./"><img src="./assets/images/my-avatar.png" width="200" height="196" alt=""><span>Dev_Handyman<small>Muhammad Saad</small></span></a>
  <nav><a href="./">Portfolio</a><a href="#scope">Scope</a><a href="#contact">Contact</a></nav>
  <button id="motion" hidden aria-label="Pause animation">Ⅱ</button></header>
  <main><div class="hero"><div><div class="tag">${category}</div>
- <h1>${title}<br><em>${accent}</em></h1><p>${desc}</p>
+ <h1>${title} <br><em>${accent}</em></h1><p>${desc}</p>
  <div class="actions"><a class="primary" href="${bot?'#example':'#contact'}">${bot?'Try the demo':'Request a quote'} ↗</a><a href="${bot?'#contact':'#work'}">${bot?'Discuss a project':'See an example'} ↓</a></div></div>
  ${art(slug)}</div>
  <section id="scope"><h2>${question}</h2><div class="grid">${cards.map(([label,text],i)=>`<article><small>0${i+1}</small><h3>${label}</h3><p>${text}</p></article>`).join('')}</div></section>
  ${body}
- <section class="brief" id="contact"><div class="tag">Remote projects worldwide</div><h2>Tell me about your project</h2><p>${brief}</p>
+ <section class="brief" id="contact"><div class="tag">Remote projects worldwide</div><h2>Request a project estimate</h2><p>${brief}</p>
  <p><b>What affects the estimate?</b> ${prompt}</p><p><b>Suggested handover</b> · ${handover}</p>
  <div class="actions"><a class="primary" href="${email}">Email Muhammad Saad ↗</a><a href="https://www.instagram.com/dev_handyman/">Instagram ↗</a></div>
  <p>ms835857@gmail.com</p></section></main>

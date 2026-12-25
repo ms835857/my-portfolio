@@ -1,17 +1,20 @@
-<section class="brief" id="example" hidden>
+<section class="brief" id="example">
+<noscript><p>Enable JavaScript to try the approval buttons. The sample starts with a draft, moves through review and approval, then simulates scheduling without publishing.</p></noscript>
+<div id="review" hidden>
 <h2>Try a sample review</h2>
 <p>Approve a draft, then switch Pages. Each one keeps its own progress. This simulation stays in your browser and never sends anything to Facebook.</p>
 <div class="actions"><button aria-pressed="true" data-page="0">Oak Studio</button><button aria-pressed="false" data-page="1">Cedar Books</button></div>
 <div aria-live="polite"><blockquote id="draft"></blockquote><p id="status"></p></div>
 <div class="actions"><button id="next"></button><button id="reset">Reset both drafts</button></div>
-</section>
+</div></section>
 <div class="pair"><section>
 <h2>Approval and scheduling are separate decisions</h2>
 <p>When I used Meta Business Suite, I kept switching screens to check what was ready to publish. I wanted a calendar that made one distinction clear. Approving a draft means its content is ready. Scheduling means Meta has accepted it for a particular time.</p>
 <p>I built the workspace with Python, React and the Meta Graph API. Getting Page access configured was my first hurdle. New workspaces start paused with dry runs enabled so I can check the destination before allowing any live action.</p>
 </section>
 <section><h2>What I’m still improving</h2>
-<p>I’m working on clearer feedback when a Page connection needs attention and an easier review process on a phone. Some media still needs a manual handoff. The example above illustrates the approval flow, and the full product is still in development.</p></section>
+<p>I’m working on clearer feedback when a Page connection needs attention and an easier review process on a phone. Some media still needs a manual handoff. The example above illustrates the approval flow, and the full product is still in development.</p>
+<p>Does your team review quotes or client reports? The same <a href="./workflow-automation.html">approval workflow can connect your existing tools</a>. Start with one draft, one reviewer and a record of the decision.</p></section>
 </div><script>
 const byId = id => document.getElementById(id)
 const drafts = ['Our pottery workshop opens on Saturday. Bring an apron and we’ll supply the clay.', 'The book club meets on Wednesday at six. Bring a favourite short story.']
@@ -29,5 +32,5 @@ document.querySelectorAll('[data-page]').forEach((button,i)=>button.onclick=()=>
 byId('next').onclick=()=>{progress[active]=(progress[active]+1)%states.length;render()}
 byId('reset').onclick=()=>{progress.fill(0);render()}
 render()
-byId('example').hidden=false
+byId('review').hidden=false
 </script>

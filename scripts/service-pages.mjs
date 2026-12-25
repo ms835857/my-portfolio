@@ -4,22 +4,27 @@ const base='https://ms835857.github.io/my-portfolio/'
 const links=['https://www.instagram.com/dev_handyman/','https://www.facebook.com/profile.php?id=61597915295888','https://www.linkedin.com/in/muhammad-saad-webdev/','https://github.com/ms835857']
 const owner={'@type':'Person','@id':base+'#saad',name:'Muhammad Saad',url:base,brand:{'@type':'Brand',name:'Dev_Handyman',sameAs:links.slice(0,2)},sameAs:links.slice(2)}
 const pages=[
-  ['web-development','Small business websites and portfolios','Web development for small businesses and portfolios',
+  ['web-development','Small business websites and portfolios','Small Business Web Development & Portfolios',
    'I build mobile-friendly business websites and portfolios with React and Next.js. I can also repair a contact form or finish an existing design.',
    'A useful first release','A visitor should be able to see your work, understand the service and contact you from a phone. I start with one page and one action. For a portfolio, that might be a project gallery with a quote request that tells you which project caught their eye.',
    'Z-Tour · university project','I built an interactive travel explorer with React, Three.js and D3.js. Visitors can compare destinations by budget, duration and group size. A business catalogue can use the same filtering approach to make a large selection easier to browse.',
    'Try the 3D travel explorer','https://ms835857.github.io/z-tour/','Send your current URL or a design, the pages you need and the action you want visitors to take.'],
-  ['workflow-automation','Workflow automation and API integration','Workflow automation for small businesses',
+  ['workflow-automation','Workflow automation and API integration','Workflow Automation & API Integration',
    'I use Python, APIs and webhooks to automate repetitive business tasks, from moving website enquiries into a tracker to preparing weekly reports.',
    'One enquiry, one record','A contact form can check required fields, look for duplicates and send the right person an alert. I test what happens if a service is offline or the same request arrives twice. Your team should be able to identify and retry a failed step.',
    'Building a simpler Facebook content manager','I built an interface around the Meta API to simplify routine content management. Setting up the integration was the hardest part. For a new workflow, I first check whether the tools allow the exact action you need before committing to the build.',
    'Explore the Facebook Page bot','./facebook-bot.html','Tell me which two tools you use, what starts the task and where the result should go. A fictional example is enough. Please keep passwords and customer data private.'],
-  ['mobile-app-development','Mobile app development for businesses','Mobile app development for your business',
+  ['mobile-app-development','Mobile app development for businesses','Mobile App Development for Businesses',
    'I build mobile apps for everyday business tasks, from managing records to tracking orders. Start with a prototype or get help fixing an existing app.',
    'A first version you can test','For an order tracker, I start with one complete journey. Sign in, place a test order and check its status from another session. Then I test a second account to make sure the first customer’s order stays private.',
    'KisanSaathi · university project','I contributed to a bilingual farming app in English and Urdu. The Flutter prototype combines farm records, expenses and a Firebase store. I checked that two accounts saw separate order histories. The checkout is a prototype and does not process payments.',
    'Browse my project portfolio','./','Describe the main task, who uses it, the devices you need to support and whether you have an existing backend.']
 ]
+const related = {
+  'web-development': 'Already have a form? I can <a href="./workflow-automation.html">connect website enquiries to your CRM</a> so you can assign a lead without copying the message by hand.',
+  'workflow-automation': 'If customers leave the form before submitting, start with the form itself. I can <a href="./web-development.html">repair your website’s contact form</a> and then test the complete enquiry route.',
+  'mobile-app-development': 'For occasional bookings, a <a href="./web-development.html">mobile-friendly website</a> may be enough. An app makes more sense when returning users need frequent updates or offline access.'
+}
 const questions = {
   'web-development': [
     ['Can you fix my current site?', 'Yes. Send the page address, the device you used and what went wrong. For a broken contact form, I check the form, the server response and whether a test message reaches your inbox.'],
@@ -38,17 +43,18 @@ const menu=current=>pages.filter(([slug])=>slug!==current)
   .map(([slug,title])=>`<a href="./${slug}.html">${title}</a>`).join(' ')
 function meta(path,title,description,data) {
  const url=base+path
+ const htmlTitle=title.replaceAll('&','&amp;')
  const breadcrumb=path ? {'@type':'BreadcrumbList',itemListElement:[
    {'@type':'ListItem',position:1,name:'Dev_Handyman',item:base},
    {'@type':'ListItem',position:2,name:data.name,item:url}
  ]} : null
- return `<title>${title}</title>
+ return `<title>${htmlTitle}</title>
 <meta name="description" content="${description}">
 <link rel="canonical" href="${url}">
 ${path ? '<link rel="icon" href="./favicon-brand.svg" type="image/svg+xml">' : ''}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dev_Handyman">
-<meta property="og:title" content="${title}">
+<meta property="og:title" content="${htmlTitle}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${base}dev-handyman.png">
@@ -60,16 +66,16 @@ const home=readFileSync('dist/index.html','utf8')
 const title=home.match(/<title>(.+?)<\/title>/)[1]
 const desc=home.match(/<meta name="description" content="([^"]+)"/)[1]
 writeFileSync('dist/index.html',home.replace(/<title>[\s\S]*?<meta name="description"[^>]*>/,meta('',title,desc,{'@type':'ProfilePage',name:title,mainEntity:owner})))
-for(const [slug,service,,desc,step,how,work,proof,label,demo,brief] of pages){
+for(const [slug,service,pageTitle,desc,step,how,work,proof,label,demo,brief] of pages){
  const path=slug+'.html'
- const tags=meta(path,service+' | Dev_Handyman',desc,{'@type':'Service',name:service,description:desc,provider:owner})
- const body=`<div class="pair" id="work"><section><small>Example scope</small><h2>${step}</h2><p>${how}</p></section>
+ const tags=meta(path,pageTitle+' | Dev_Handyman',desc,{'@type':'Service',name:service,serviceType:service,description:desc,provider:owner})
+ const body=`<div class="pair" id="work"><section><small>Example scope</small><h2>${step}</h2><p>${how}</p><p>${related[slug]}</p></section>
  <section><small>Related work</small><h2>${work}</h2><p>${proof}</p><a href="${demo}">${label} ↗</a></section></div>
  <section class="questions"><h2>Before we start</h2>
  ${questions[slug].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`
  writeFileSync('dist/'+path,layout(slug,tags,desc,body,brief,menu(slug)))
 }
-const botTitle = 'Facebook Page Bot for Content Scheduling | Dev_Handyman'
+const botTitle = 'Facebook Page Bot Demo for Post Approvals | Dev_Handyman'
 const botTags = meta('facebook-bot.html', botTitle,
  'Explore Muhammad Saad’s Facebook Page bot, a work in progress for reviewing drafts and planning posts across Pages. Try a simulated approval with sample data.',
  {'@type':'CreativeWork',name:'Facebook Page Bot',creativeWorkStatus:'In development',author:owner})
