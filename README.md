@@ -2,6 +2,8 @@
 
 [Explore my portfolio](https://ms835857.github.io/my-portfolio/) for small business websites, mobile apps and workflow automation.
 
+[Try the lead routing demo](https://ms835857.github.io/my-portfolio/website-lead-automation.html#demo) to test duplicate submissions, routing and a CRM outage with fictional enquiries.
+
 ## Practical project checklists
 
 - [Contact form repair](https://ms835857.github.io/my-portfolio/web-development.html#project-checklist) follows a test message from a phone to the inbox.

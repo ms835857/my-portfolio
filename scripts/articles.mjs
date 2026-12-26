@@ -1,4 +1,6 @@
+import {leadArticle} from './lead-article.mjs'
 export const articles = [
+  leadArticle,
   {
     slug:'z-tour-threejs', topic:'Three.js · D3 · React',
     name:'Filtering a 3D travel graph in Z-Tour',
