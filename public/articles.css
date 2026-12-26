@@ -1,0 +1,14 @@
+.reading{max-width:760px;margin:4vh auto 10vh;line-height:1.85}
+.reading h1{font-size:clamp(2rem,5vw,3.25rem);text-wrap:balance}
+.reading h2{margin:2em 0 .7em;font-size:clamp(1.35rem,3vw,1.75rem)}
+.reading p,.reading li{color:#dedbdd;margin:1em 0}
+.reading .credit{font-size:.9rem;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:2em;margin-bottom:2em}
+.reading aside{margin-top:3em;padding-top:1.4em;border-top:1px solid var(--line)}
+.reading pre,.experiment{background:#19191b;border:1px solid #ffcf7844;padding:clamp(14px,3vw,28px);border-radius:18px;margin:1.5em 0}
+.reading code{color:#ffe0a6;overflow-wrap:anywhere;font-size:.96em}
+.reading pre{white-space:pre-wrap;line-height:1.6}
+.reading select{background:#262528;border:1px solid var(--gold);padding:8px;font:inherit;border-radius:10px}
+.experiment dt,.experiment output{font-weight:600;color:var(--gold)}
+.experiment dd{margin:0 0 1em}
+.route{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0}
+.route span{padding:.4em .8em;border-radius:8px;background:#323030}

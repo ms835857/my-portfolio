@@ -53,10 +53,9 @@ export function layout(slug,tags,desc,body,brief,menu){
  return `<!doctype html><html lang="en"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  ${tags}
- <link rel="preconnect" href="https://fonts.googleapis.com">
- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="./fonts/poppins-latin-600-normal.woff2" crossorigin>
+    <link rel="stylesheet" href="./fonts/poppins.css">
  <link rel="stylesheet" href="./services.css">
- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
  <script defer src="./services.js"></script></head><body>
  <canvas aria-hidden="true"></canvas>
  <header><a class="brand" href="./"><img src="./assets/images/my-avatar.png" width="200" height="196" alt=""><span>Dev_Handyman<small>Muhammad Saad</small></span></a>

@@ -49,15 +49,18 @@ function Constellation() {
     return geo;
   }, []);
 
+  const mouse3D = useMemo(() => new THREE.Vector3(), []);
+  const force = useMemo(() => new THREE.Vector3(), []);
+  const baseColor = useMemo(() => new THREE.Color('#f4a261'), []);
   useFrame((state) => {
-    const mouse3D = new THREE.Vector3(
+    mouse3D.set(
       (mousePos.current.x * state.viewport.width) / 2,
       (mousePos.current.y * state.viewport.height) / 2,
       2 // Slight z-offset for mouse
     );
 
     let lineIndex = 0;
-    const baseColor = new THREE.Color('#f4a261'); 
+
     const pointPositions = pointsRef.current.geometry.attributes.position.array;
 
     particles.forEach((particle, i) => {
@@ -70,9 +73,9 @@ function Constellation() {
       if (particle.position.z < -8 || particle.position.z > 4) particle.velocity.z *= -1;
 
       // Mouse repulsion
-      const distToMouse = particle.position.distanceTo(mouse3D);
-      if (distToMouse < 4) {
-        const force = mouse3D.clone().sub(particle.position).normalize().multiplyScalar(-0.015);
+      const mouseDistanceSq = particle.position.distanceToSquared(mouse3D);
+      if (mouseDistanceSq < 16) {
+        force.subVectors(mouse3D, particle.position).normalize().multiplyScalar(-0.015);
         particle.velocity.add(force);
       }
       
@@ -87,9 +90,10 @@ function Constellation() {
       // Check distances for lines
       for (let j = i + 1; j < particleCount; j++) {
         const p2 = particles[j];
-        const dist = particle.position.distanceTo(p2.position);
+        const distSq = particle.position.distanceToSquared(p2.position);
         
-        if (dist < maxDistance) {
+        if (distSq < maxDistance * maxDistance) {
+          const dist = Math.sqrt(distSq);
           const alpha = Math.max(0, 1.0 - (dist / maxDistance));
           
           linePositions[lineIndex * 3] = particle.position.x;
@@ -119,8 +123,15 @@ function Constellation() {
 
     if (linesRef.current) {
       linesRef.current.geometry.setDrawRange(0, lineIndex);
-      linesRef.current.geometry.attributes.position.needsUpdate = true;
-      linesRef.current.geometry.attributes.color.needsUpdate = true;
+      // Only upload the populated portion of each dynamic buffer.
+      if (lineIndex) {
+        const { position, color } = linesRef.current.geometry.attributes;
+        position.clearUpdateRanges();
+        color.clearUpdateRanges();
+        position.addUpdateRange(0, lineIndex * 3);
+        color.addUpdateRange(0, lineIndex * 3);
+        position.needsUpdate = color.needsUpdate = true;
+      }
     }
   });
 
@@ -167,6 +178,7 @@ const ThreeBackground = () => {
     >
       <Canvas
         camera={{ position: [0, 0, 8], fov: 60 }}
+        dpr={[1, 1.5]}
         gl={{ antialias: true, alpha: true }}
       >
         <Suspense fallback={null}>

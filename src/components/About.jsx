@@ -108,6 +108,11 @@ const About = ({ activeDomain = 'all' }) => {
           <a href="./facebook-bot.html">Facebook Page bot · In development ↗</a>
           <a href="/z-tour/">Z-Tour travel explorer ↗</a>
         </div>
+        <h2 className="h3 service-title" style={{marginTop: '24px'}}>Technical articles</h2>
+        <div className="demo-links">
+          <a href="./z-tour-threejs.html">Filtering a 3D travel graph →</a>
+          <a href="./facebook-automation.html">Automating Facebook approvals →</a>
+        </div>
       </div>
 
       {/* 3. ENGINEERED SOLUTIONS */}

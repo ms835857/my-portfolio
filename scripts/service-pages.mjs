@@ -1,3 +1,4 @@
+import {articles, renderArticle} from './articles.mjs'
 import {clientGuide} from './client-guides.mjs'
 import {layout} from './service-layout.mjs'
 import {writeFileSync, readFileSync, readdirSync} from 'node:fs'
@@ -71,7 +72,7 @@ for(const [slug,service,pageTitle,desc,step,how,work,proof,label,demo,brief] of 
  const path=slug+'.html'
  const tags=meta(path,pageTitle+' | Dev_Handyman',desc,{'@type':'Service',name:service,serviceType:service,description:desc,provider:owner})
  const body=`<div class="pair" id="work"><section><small>Example scope</small><h2>${step}</h2><p>${how}</p><p>${related[slug]}</p></section>
- <section><small>Related work</small><h2>${work}</h2><p>${proof}</p><a href="${demo}">${label} ↗</a></section></div>
+ <section><small>Related work</small><h2>${work}</h2><p>${proof}</p><a href="${demo}">${label} ↗</a>${slug==='web-development'?'<p><a href="./z-tour-threejs.html">How Z-Tour filters destinations in 3D</a></p>':slug==='workflow-automation'?'<p><a href="./facebook-automation.html">How I separate approval from scheduling</a></p>':''}</section></div>
  ${clientGuide(slug)}
  <section class="questions"><h2>Before we start</h2>
  ${questions[slug].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`
@@ -86,6 +87,15 @@ writeFileSync('dist/facebook-bot.html',layout('facebook-bot',botTags,
  readFileSync('scripts/facebook-bot.template.html','utf8'),
  'Tell me which step slows your team down. A fictional example is enough. Keep passwords and customer details private.',menu('facebook-bot')))
 
+for(const article of articles){
+ const path=article.slug+'.html'
+ const tags=meta(path,article.name+' | Dev_Handyman',article.description,{
+   '@type':'TechArticle', name:article.name, headline:article.name, description:article.description,
+   author:owner, mainEntityOfPage:base+path, inLanguage:'en'
+ }).replace('property="og:type" content="website"', 'property="og:type" content="article"')
+ writeFileSync('dist/'+path,renderArticle(article,tags,articles.find(a=>a!==article)))
+}
+
 // Only include public HTML pages that explicitly declare their own canonical URL.
 const urls = []
 for (const file of readdirSync('dist').filter(f=>f.endsWith('.html')).sort()) {
@@ -98,7 +108,7 @@ for (const file of readdirSync('dist').filter(f=>f.endsWith('.html')).sort()) {
     throw new Error('Missing homepage link to '+file)
   urls.push(url)
 }
-if (!urls.includes(base) || urls.length < pages.length+2)
+if (!urls.includes(base) || urls.length < pages.length+2+articles.length)
   throw new Error('Incomplete sitemap')
 urls.sort()
 writeFileSync('dist/sitemap.txt', urls.join('\n')+'\n')
