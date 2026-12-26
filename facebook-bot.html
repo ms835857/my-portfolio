@@ -13,10 +13,9 @@
 <meta property="og:image:alt" content="Dev_Handyman by Muhammad Saad — Websites, mobile apps and automation">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"url":"https://ms835857.github.io/my-portfolio/facebook-bot.html","@type":"CreativeWork","name":"Facebook Page Bot","creativeWorkStatus":"In development","author":{"@type":"Person","@id":"https://ms835857.github.io/my-portfolio/#saad","name":"Muhammad Saad","url":"https://ms835857.github.io/my-portfolio/","brand":{"@type":"Brand","name":"Dev_Handyman","sameAs":["https://www.instagram.com/dev_handyman/","https://www.facebook.com/profile.php?id=61597915295888"]},"sameAs":["https://www.linkedin.com/in/muhammad-saad-webdev/","https://github.com/ms835857"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dev_Handyman","item":"https://ms835857.github.io/my-portfolio/"},{"@type":"ListItem","position":2,"name":"Facebook Page Bot","item":"https://ms835857.github.io/my-portfolio/facebook-bot.html"}]}]}</script>
- <link rel="preconnect" href="https://fonts.googleapis.com">
- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="./fonts/poppins-latin-600-normal.woff2" crossorigin>
+    <link rel="stylesheet" href="./fonts/poppins.css">
  <link rel="stylesheet" href="./services.css">
- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
  <script defer src="./services.js"></script></head><body>
  <canvas aria-hidden="true"></canvas>
  <header><a class="brand" href="./"><img src="./assets/images/my-avatar.png" width="200" height="196" alt=""><span>Dev_Handyman<small>Muhammad Saad</small></span></a>
@@ -43,7 +42,7 @@
 <div class="pair"><section>
 <h2>Does approval publish a Facebook post?</h2>
 <p>No. In my Facebook Page Bot, approval records a reviewer’s decision. A scheduled post needs a separate confirmation from Meta for a specific Page and time. The browser demo simulates this step and cannot publish.</p>
-<p>I kept switching screens in Meta Business Suite to check which drafts needed review. I built the workspace with Python, React and the Meta Graph API. Getting Page access configured was my first hurdle. New workspaces start paused with dry runs enabled so I can check the destination before allowing any live action.</p>
+<p>I kept switching screens in Meta Business Suite to check which drafts needed review. I built the workspace with Python, React and the Meta Graph API. Getting Page access configured was my first hurdle. New workspaces start paused with dry runs enabled so I can check the destination before allowing any live action.</p><p><a href="./facebook-automation.html">Read the technical walkthrough of Page approvals</a></p>
 </section>
 <section><h2>What I’m still improving</h2>
 <p>I’m working on clearer feedback when a Page connection needs attention and an easier review process on a phone. Some media still needs a manual handoff. The example above illustrates the approval flow, and the full product is still in development.</p>

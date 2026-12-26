@@ -5,6 +5,7 @@ const ctx = canvas.getContext('2d')
 const motion = document.querySelector('#motion')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const stars = []
+const dots = []
 const makeStar = () => ({
   x:Math.random()-.5, y:Math.random()-.5, z:Math.random(), phase:Math.random()*6.28
 })
@@ -15,6 +16,8 @@ function resize(){
   const count = Math.min(110, Math.max(46, Math.round(innerWidth / 8)))
   while (stars.length < count) stars.push(makeStar())
   stars.length = count
+  while (dots.length < count) dots.push([0,0,0])
+  dots.length = count
   canvas.width = innerWidth
   canvas.height = innerHeight
   draw()
@@ -23,10 +26,11 @@ function draw(){
   const w = canvas.width, h = canvas.height
   const t = elapsed/1000
   ctx.clearRect(0,0,w,h)
-  const dots = stars.map(s=>{
+  stars.forEach((s,i)=>{
     const depth = .85+s.z*.55
-    return [w/2+(s.x*w+20*Math.sin(t*.3+s.phase)+tiltX*24)/depth,
-      h/2+(s.y*h+20*Math.cos(t*.24+s.phase)+tiltY*24)/depth,depth]
+    dots[i][0] = w/2+(s.x*w+20*Math.sin(t*.3+s.phase)+tiltX*24)/depth
+    dots[i][1] = h/2+(s.y*h+20*Math.cos(t*.24+s.phase)+tiltY*24)/depth
+    dots[i][2] = depth
   })
   ctx.fillStyle='#ffcf7899'
   ctx.strokeStyle='#ffcf781e'
@@ -35,7 +39,9 @@ function draw(){
   dots.forEach(([a,b,d],i)=>{
     ctx.fillRect(a,b,2/d,2/d)
     for(let j=0;j<i;j++){
-      const [c,e]=dots[j]
+      const c=dots[j][0]
+      if(Math.abs(a-c)>=range)continue
+      const e=dots[j][1]
       if((a-c)**2+(b-e)**2<range**2){ctx.moveTo(a,b);ctx.lineTo(c,e)}
     }
   })

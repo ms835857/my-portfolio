@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Why my Facebook bot separates approval from scheduling | Dev_Handyman</title>
+<meta name="description" content="How I model Page-specific draft reviews, dry runs and scheduling confirmations in a Facebook content workflow built with Python and React.">
+<link rel="canonical" href="https://ms835857.github.io/my-portfolio/facebook-automation.html">
+<link rel="icon" href="./favicon-brand.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dev_Handyman">
+<meta property="og:title" content="Why my Facebook bot separates approval from scheduling | Dev_Handyman">
+<meta property="og:description" content="How I model Page-specific draft reviews, dry runs and scheduling confirmations in a Facebook content workflow built with Python and React.">
+<meta property="og:url" content="https://ms835857.github.io/my-portfolio/facebook-automation.html">
+<meta property="og:image" content="https://ms835857.github.io/my-portfolio/dev-handyman.png">
+<meta property="og:image:alt" content="Dev_Handyman by Muhammad Saad — Websites, mobile apps and automation">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"url":"https://ms835857.github.io/my-portfolio/facebook-automation.html","@type":"TechArticle","name":"Why my Facebook bot separates approval from scheduling","headline":"Why my Facebook bot separates approval from scheduling","description":"How I model Page-specific draft reviews, dry runs and scheduling confirmations in a Facebook content workflow built with Python and React.","author":{"@type":"Person","@id":"https://ms835857.github.io/my-portfolio/#saad","name":"Muhammad Saad","url":"https://ms835857.github.io/my-portfolio/","brand":{"@type":"Brand","name":"Dev_Handyman","sameAs":["https://www.instagram.com/dev_handyman/","https://www.facebook.com/profile.php?id=61597915295888"]},"sameAs":["https://www.linkedin.com/in/muhammad-saad-webdev/","https://github.com/ms835857"]},"mainEntityOfPage":"https://ms835857.github.io/my-portfolio/facebook-automation.html","inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dev_Handyman","item":"https://ms835857.github.io/my-portfolio/"},{"@type":"ListItem","position":2,"name":"Why my Facebook bot separates approval from scheduling","item":"https://ms835857.github.io/my-portfolio/facebook-automation.html"}]}]}</script>
+  <link rel="preload" as="font" href="./fonts/poppins-latin-600-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./fonts/poppins.css"><link rel="stylesheet" href="./services.css"><link rel="stylesheet" href="./articles.css">
+  </head><body><header><a class="brand" href="./"><img src="./assets/images/my-avatar.png" width="200" height="196" alt=""><span>Dev_Handyman<small>Muhammad Saad</small></span></a><nav><a href="./">Portfolio ↗</a></nav></header>
+  <main class="reading"><div class="tag">Python · React · Workflow automation</div><h1>Why my Facebook bot separates approval from scheduling</h1>
+  <p class="credit">By Muhammad Saad · Dev_Handyman</p>
+  <p>A reviewer approves a bakery’s Friday offer. The editor then switches to a bookshop’s calendar. If a single green check means both “the copy is ready” and “Facebook accepted the post”, the team has two unanswered questions. Where will it appear? Will it appear at all?</p>
+    <p>I started working on Facebook Page Bot because I kept switching screens in Meta Business Suite to see which drafts needed attention. Configuring Page access was my first hurdle. It also exposed a design problem. The currently selected Page is a poor substitute for an explicit destination.</p>
+    <h2>Give every draft a home</h2>
+    <p>My Python and React project separates Page workspaces, including their drafts, media and schedules. New workspaces start paused with dry runs enabled. That gives me a place to check the connection and destination before enabling any live action.</p>
+    <p>Consider two fictional Pages with a draft numbered 17. A lookup by draft number alone is ambiguous. The pair <code>(page_id, draft_id)</code> tells the reviewer which draft they are looking at. The server also needs to check that the reviewer can act on that Page.</p>
+    <h2>What each state means</h2>
+    <dl class="experiment"><dt>Draft → In review</dt><dd>The writer asks someone to check the copy.</dd>
+    <dt>In review → Approved</dt><dd>The reviewer accepts this version. No publishing time has been confirmed.</dd>
+    <dt>Approved → Dry run complete</dt><dd>The simulation ends here. No request goes to Facebook.</dd>
+    <dt>Live scheduling → Confirmed</dt><dd>A separate live workflow needs evidence from Meta for the intended Page and time. The browser demo cannot reach this state.</dd></dl>
+    <h2>Handle the uncertain case</h2>
+    <p>Suppose a scheduling request times out. The remote system may have accepted it before the response was lost. An immediate retry risks creating a duplicate. Here is the decision rule I would use for a production integration, shown as pseudocode.</p>
+    <pre><code>if destination_changed or copy_changed:
+    return REQUIRE_REVIEW
+if paused or dry_run:
+    return PREVIEW_ONLY
+if previous_attempt_is_uncertain:
+    return CHECK_REMOTE_SCHEDULE
+return READY_TO_REQUEST</code></pre>
+    <p>“Ready to request” still leaves a step to do. Record the intended destination, version and time, then compare them with the returned scheduling evidence. If the result is unclear, leave the item available for investigation.</p>
+    <h2>Test two Pages without connecting an account</h2>
+    <ol><li>Open the <a href="./facebook-bot.html#example">interactive review</a>. Send Oak Studio’s draft for review and approve it.</li>
+    <li>Switch to Cedar Books. Its draft should still be waiting for review.</li>
+    <li>Return to Oak Studio. Its approval should still be there. Simulate scheduling and check the final message.</li></ol>
+    <p>The example keeps state in this browser tab until reload. It uses fictional posts and makes no live publishing calls. The full project is still in development. I’m working on clearer connection warnings and easier mobile review.</p>
+    <p>The same separation helps when <a href="./workflow-automation.html">automating a business workflow</a>. Approving a quote and delivering it to a customer are two events. Each deserves its own evidence.</p>
+  <div class="actions"><a class="primary" href="./facebook-bot.html#example">Try the approval demo ↗</a><a href="mailto:ms835857@gmail.com?subject=Why%20my%20Facebook%20bot%20separates%20approval%20from%20scheduling">Discuss a project ↗</a></div>
+  <aside><small>More from Dev_Handyman</small><br><a href="./z-tour-threejs.html">Filtering a 3D travel graph in Z-Tour →</a></aside></main></body></html>
