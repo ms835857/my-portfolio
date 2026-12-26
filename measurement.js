@@ -3,7 +3,7 @@
   const id = 'G-8NWTNPJ55M'
   const key = 'dev-handyman.analytics.v1'
   let choice = ''
-  try { choice = localStorage.getItem(key) || '' } catch {}
+  try { choice = localStorage.getItem(key) || '' } catch { /* Storage may be blocked. Keep consent in memory only. */ }
   const bar = document.createElement('div')
   bar.className = 'dh-choice'
   bar.innerHTML = `<button class="dh-settings" type="button">Privacy</button>
@@ -41,7 +41,7 @@
   panel.onclick=e=>{
     const next=e.target.dataset.answer
     if(!next)return
-    try {localStorage.setItem(key,next)} catch {}
+    try {localStorage.setItem(key,next)} catch { /* Storage may be blocked. Keep consent in memory only. */ }
     display(false)
     if(next==='yes' && choice!=='yes')enable()
     if(next==='no' && choice==='yes'){
