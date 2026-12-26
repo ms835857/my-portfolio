@@ -16,3 +16,11 @@
 Run `npm ci`, then `npm run build` and `npm run preview`. Open the displayed URL under `/my-portfolio/`. The production build generates the static service pages and both sitemaps after Vite builds the React homepage. Use `npm run dev` for homepage development.
 
 Edit the service copy in `scripts/service-pages.mjs`, the checklists in `scripts/client-guides.mjs` and the shared layout in `scripts/service-layout.mjs`. Check the demo and motion controls on mobile and desktop before publishing.
+
+## Project guide
+
+[Project brief](PRD.md) · [Run locally](docs/RUNBOOK.md) · [Architecture](docs/ARCHITECTURE.md) · [Review status](PROJECT_STATUS.md)
+
+[Desktop preview](docs/media/desktop.png) · [Phone preview](docs/media/phone.png)
+
+![Choose a service → Run a simulation → Discuss a project](docs/media/workflow.png)

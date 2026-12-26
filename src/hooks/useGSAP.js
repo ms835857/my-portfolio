@@ -1,32 +1,19 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const useGSAP = (callback, dependencies = []) => {
-  const containerRef = useRef(null);
-
-  useEffect(() => {
-    if (!containerRef.current) return;
-
-    const ctx = gsap.context(() => {
-      callback(gsap, ScrollTrigger);
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, dependencies);
-
-  return containerRef;
-};
+export { useGSAP } from '@gsap/react';
 
 export const useScrollAnimation = (elementRef, animation, options = {}) => {
   useEffect(() => {
-    if (!elementRef.current) return;
+    const element = elementRef.current;
+    if (!element) return;
 
     const animationConfig = {
       scrollTrigger: {
-        trigger: elementRef.current,
+        trigger: element,
         start: 'top 80%',
         end: 'bottom 20%',
         toggleActions: 'play none none reverse',
@@ -35,11 +22,11 @@ export const useScrollAnimation = (elementRef, animation, options = {}) => {
       ...animation,
     };
 
-    gsap.from(elementRef.current, animationConfig);
+    gsap.from(element, animationConfig);
 
     return () => {
       ScrollTrigger.getAll().forEach((trigger) => {
-        if (trigger.vars.trigger === elementRef.current) {
+        if (trigger.vars.trigger === element) {
           trigger.kill();
         }
       });

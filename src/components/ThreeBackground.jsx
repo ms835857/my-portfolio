@@ -1,4 +1,4 @@
-import { useRef, useMemo, useEffect, Suspense } from 'react';
+import { useRef, useState, useMemo, useEffect, Suspense } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
@@ -20,7 +20,7 @@ function Constellation() {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
-  const particles = useMemo(() => {
+  const [particles] = useState(() => {
     const temp = [];
     for (let i = 0; i < particleCount; i++) {
       temp.push({
@@ -37,7 +37,7 @@ function Constellation() {
       });
     }
     return temp;
-  }, []);
+  });
 
   // Pre-allocate large arrays for performance
   const linePositions = useMemo(() => new Float32Array(particleCount * particleCount * 3), []);
