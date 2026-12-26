@@ -1,0 +1,8 @@
+.dh-choice{position:fixed;left:12px;bottom:12px;z-index:9999;font:13px/1.5 Poppins,Arial,sans-serif;color:#fafafa}
+.dh-choice [hidden]{display:none!important}
+.dh-choice .dh-panel{padding:16px;width:min(355px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:#1d1b19;border:1px solid #745b32;border-radius:16px;box-shadow:0 6px 28px #0005;margin:0}
+.dh-choice p{margin:6px 0 12px;color:#eee;font:inherit}
+.dh-choice a{display:inline;text-decoration:underline;color:#ffd17e}
+.dh-choice button{display:inline-block;cursor:pointer;border:1px solid #89724a;border-radius:12px;font:inherit;padding:8px 16px;background:#211f1d;color:#ffda89;margin:0 6px 0 0}
+.dh-choice button:hover,.dh-choice button:focus-visible{outline:2px solid #ffda89}
+.dh-choice .dh-settings{font-size:11px;padding:5px 10px}

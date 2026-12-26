@@ -54,6 +54,8 @@ function meta(path,title,description,data) {
 <meta name="description" content="${description}">
 <link rel="canonical" href="${url}">
 ${path ? '<link rel="icon" href="./favicon-brand.svg" type="image/svg+xml">' : ''}
+<link rel="stylesheet" href="./measurement.css">
+<script defer src="./measurement.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dev_Handyman">
 <meta property="og:title" content="${htmlTitle}">
