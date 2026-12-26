@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How to send website leads to a CRM without duplicates | Dev_Handyman</title>
+<meta name="description" content="Try a working lead-routing demo. See how to capture an enquiry, recognise a repeated webhook and recover a failed CRM transfer without losing a real customer.">
+<link rel="canonical" href="https://ms835857.github.io/my-portfolio/website-lead-automation.html">
+<link rel="icon" href="./favicon-brand.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./measurement.css">
+<script defer src="./measurement.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dev_Handyman">
+<meta property="og:title" content="How to send website leads to a CRM without duplicates | Dev_Handyman">
+<meta property="og:description" content="Try a working lead-routing demo. See how to capture an enquiry, recognise a repeated webhook and recover a failed CRM transfer without losing a real customer.">
+<meta property="og:url" content="https://ms835857.github.io/my-portfolio/website-lead-automation.html">
+<meta property="og:image" content="https://ms835857.github.io/my-portfolio/dev-handyman.png">
+<meta property="og:image:alt" content="Dev_Handyman by Muhammad Saad — Websites, mobile apps and automation">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"url":"https://ms835857.github.io/my-portfolio/website-lead-automation.html","@type":"TechArticle","name":"How to send website leads to a CRM without duplicates","headline":"How to send website leads to a CRM without duplicates","description":"Try a working lead-routing demo. See how to capture an enquiry, recognise a repeated webhook and recover a failed CRM transfer without losing a real customer.","author":{"@type":"Person","@id":"https://ms835857.github.io/my-portfolio/#saad","name":"Muhammad Saad","url":"https://ms835857.github.io/my-portfolio/","brand":{"@type":"Brand","name":"Dev_Handyman","sameAs":["https://www.instagram.com/dev_handyman/","https://www.facebook.com/profile.php?id=61597915295888"]},"sameAs":["https://www.linkedin.com/in/muhammad-saad-webdev/","https://github.com/ms835857"]},"mainEntityOfPage":"https://ms835857.github.io/my-portfolio/website-lead-automation.html","inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dev_Handyman","item":"https://ms835857.github.io/my-portfolio/"},{"@type":"ListItem","position":2,"name":"How to send website leads to a CRM without duplicates","item":"https://ms835857.github.io/my-portfolio/website-lead-automation.html"}]}]}</script>
+  <link rel="preload" as="font" href="./fonts/poppins-latin-600-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./fonts/poppins.css"><link rel="stylesheet" href="./services.css"><link rel="stylesheet" href="./articles.css">
+  </head><body><header><a class="brand" href="./"><img src="./assets/images/my-avatar.png" width="200" height="196" alt=""><span>Dev_Handyman<small>Muhammad Saad</small></span></a><nav><a href="./">Portfolio ↗</a></nav></header>
+  <main class="reading"><div class="tag">Automation · Webhooks · CRM</div><h1>How to send website leads to a CRM without duplicates</h1>
+  <p class="credit">By Muhammad Saad · Dev_Handyman</p>
+  <p>A customer asks for a website quote. Your form sends the request twice because the first reply times out. The next morning the same customer asks for help with a mobile app. How many follow-ups should the team see?</p>
+  <p><strong>One contact, two enquiries, two tasks.</strong> The repeated delivery is noise. The second project is real work. That’s why I keep the contact, the enquiry and the delivery attempt separate.</p>
+  <p><a href="#demo">Try the lead routing demo ↓</a></p>
+  <section class="experiment inbox" id="demo" aria-label="Lead routing simulator">
+  <small>Interactive demo · Fictional data</small>
+  <h2>Test your enquiry flow</h2>
+  <p>Send a website request, replay it, then change the project to Mobile and send again. Switch the CRM offline to test recovery.</p>
+  <noscript>Enable JavaScript to use the simulator.</noscript>
+  <div id="sim" hidden>
+    <div class="lead-row">
+      <label>Customer<select id="customer"><option>Alex</option><option>Sam</option><option>Missing email</option></select></label>
+      <label>Project<select id="service"><option>Web</option><option>Mobile</option><option>Automation</option></select></label>
+    </div>
+    <div class="lead-row">
+      <button id="new-lead" class="primary">Send enquiry</button>
+      <button id="replay" disabled>Replay last delivery</button>
+    </div>
+    <div class="lead-row">
+      <label><input id="offline" type="checkbox"> CRM offline</label>
+      <button id="retry" disabled>Retry queued</button>
+    </div>
+    <div id="totals"></div>
+    <output id="receipt" role="status">Ready for the first enquiry.</output>
+    <h3>Follow-up tasks</h3>
+    <ul id="tasks"></ul>
+    <button id="clear-leads">Reset demo</button>
+  </div>
+  <p>Everything runs in this tab with fictional records. Reloading clears the queue. No customer details, emails or CRM requests are sent.</p>
+  <script src="./lead-demo.js" defer></script>
+</section>
+  <h2>Three records, three jobs</h2>
+  <p>A contact tells you who is asking. A submission ID identifies one request. A delivery attempt tells you whether the request reached its destination. An email address on its own cannot answer all three questions.</p>
+  <p>For example, a form can generate a stable ID when it accepts a quote request. Each retry carries that same ID. A fresh submission gets a fresh ID, even when the person, budget and message are identical.</p>
+  <h2>What should happen when the CRM is offline?</h2>
+  <p>Keep the request in a durable queue before acknowledging it. Send the CRM a stable external reference and record the result. If the connection fails before sending, retry the queued item. If the CRM may have saved it before the timeout, first look it up by that reference. Without reliable confirmation, flag it for review.</p>
+  <pre><code>receive(source, submission_id, enquiry)
+  key = (source, submission_id)
+  save_once(key, enquiry)
+  enqueue_once(key)
+
+deliver(key)
+  contact = find_or_create_contact()
+  upsert_enquiry(key, contact)
+  create_follow_up_once(key, owner)</code></pre>
+  <p>This is pseudocode. In a live service I’d write the submission and its queue entry in the same database transaction, enforce unique keys and check the CRM’s retry guarantees. If two workers receive the same request simultaneously, a database constraint can prevent both from creating a task.</p>
+  <h2>Route the request to a person</h2>
+  <p>A website quote goes to Web, a mobile prototype goes to Mobile and an integration request goes to Automation. Each task needs an owner and a clear next action. If an address is missing, hold the enquiry for correction before creating a customer record.</p>
+  <p>Before launch, I’d ask the business to test one genuine repeat customer and one simulated outage. You can use my <a href="./workflow-automation.html#lead-checklist">lead routing checklist</a> or <a href="./web-development.html#project-checklist">trace a missing form email</a> to isolate the faulty step.</p>
+  <div class="actions"><a class="primary" href="./workflow-automation.html#lead-checklist">Review the handover checklist ↗</a><a href="mailto:ms835857@gmail.com?subject=How%20to%20send%20website%20leads%20to%20a%20CRM%20without%20duplicates">Discuss a project ↗</a></div>
+  <aside><small>More from Dev_Handyman</small><br><a href="./z-tour-threejs.html">Filtering a 3D travel graph in Z-Tour →</a></aside></main></body></html>

@@ -12,3 +12,19 @@
 .experiment dd{margin:0 0 1em}
 .route{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0}
 .route span{padding:.4em .8em;border-radius:8px;background:#323030}
+.inbox{scroll-margin-top:16px}
+.inbox h2{margin-top:.3em}
+.inbox h3{margin-top:24px}
+.inbox p{font-size:.92rem}
+.lead-row,#totals{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.lead-row label{flex:1;min-width:120px;cursor:pointer}
+.inbox select{display:block;width:100%;margin-top:5px;font-size:15px}
+.inbox input{accent-color:var(--gold)}
+.inbox .primary{color:#211808;background:var(--gold)}
+.inbox button:disabled{opacity:.55;cursor:default}
+#totals span{flex:1;min-width:84px;text-align:center;font-size:13px;background:#ffffff09;border-radius:12px;padding:12px 3px}
+#totals strong{display:block;font-size:24px;color:var(--gold)}
+#receipt{display:block;min-height:3em;font-size:15px}
+#tasks{padding-left:0;font-size:14px;max-height:210px;overflow:auto}
+#tasks li{border-top:1px solid var(--line);padding:10px 0;margin:0}
+@media(max-width:510px){.lead-row button{flex:1;padding:10px;font-size:13px}.lead-row label{min-width:100%}#totals span{min-width:40%}}
