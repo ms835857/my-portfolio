@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI draft review for Facebook Pages | Dev_Handyman</title>
+<meta name="description" content="Try a browser-based classifier that suggests checks for Facebook drafts. Change a price or switch Pages to see when a post needs fresh approval.">
+<link rel="canonical" href="https://ms835857.github.io/my-portfolio/ai-draft-review.html">
+<link rel="icon" href="./favicon-brand.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./measurement.css">
+<script defer src="./measurement.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dev_Handyman">
+<meta property="og:title" content="AI draft review for Facebook Pages | Dev_Handyman">
+<meta property="og:description" content="Try a browser-based classifier that suggests checks for Facebook drafts. Change a price or switch Pages to see when a post needs fresh approval.">
+<meta property="og:url" content="https://ms835857.github.io/my-portfolio/ai-draft-review.html">
+<meta property="og:image" content="https://ms835857.github.io/my-portfolio/dev-handyman.png">
+<meta property="og:image:alt" content="Dev_Handyman by Muhammad Saad — Websites, mobile apps and automation">
+<meta name="twitter:site" content="@ms18833">
+<meta name="twitter:creator" content="@ms18833">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"url":"https://ms835857.github.io/my-portfolio/ai-draft-review.html","@type":"TechArticle","name":"AI draft review for Facebook Pages","headline":"AI draft review for Facebook Pages","description":"Try a browser-based classifier that suggests checks for Facebook drafts. Change a price or switch Pages to see when a post needs fresh approval.","author":{"@type":"Person","@id":"https://ms835857.github.io/my-portfolio/#saad","name":"Muhammad Saad","alternateName":"Dev_Handyman","jobTitle":"Freelance web and mobile app developer","url":"https://ms835857.github.io/my-portfolio/","brand":{"@type":"Brand","name":"Dev_Handyman","sameAs":["https://www.instagram.com/dev_handyman/","https://www.facebook.com/profile.php?id=61597915295888"]},"sameAs":["https://www.linkedin.com/in/muhammad-saad-webdev/","https://github.com/ms835857","https://x.com/ms18833"]},"mainEntityOfPage":"https://ms835857.github.io/my-portfolio/ai-draft-review.html","inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dev_Handyman","item":"https://ms835857.github.io/my-portfolio/"},{"@type":"ListItem","position":2,"name":"AI draft review for Facebook Pages","item":"https://ms835857.github.io/my-portfolio/ai-draft-review.html"}]}]}</script>
+  <link rel="preload" as="font" href="./fonts/poppins-latin-600-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./fonts/poppins.css"><link rel="stylesheet" href="./services.css"><link rel="stylesheet" href="./articles.css">
+  </head><body><header><a class="brand" href="./"><img src="./assets/images/my-avatar.png" width="200" height="196" alt=""><span>Dev_Handyman<small>Muhammad Saad</small></span></a><nav><a href="./">Portfolio ↗</a></nav></header>
+  <main class="reading"><div class="tag">Facebook Page Bot · Interactive prototype</div><h1>AI draft review for Facebook Pages</h1>
+  <p class="credit">By Muhammad Saad · Dev_Handyman · <a href="https://x.com/ms18833" rel="me">@ms18833 on X</a></p>
+  <p>A shop owner approves a 15% discount. A teammate changes it to 50% while preparing the post. Both drafts look like promotions. Which one did the owner sign off on?</p>
+  <p>I built an approval check into my Facebook Page Bot. In this prototype I’ve added a small machine learning model to suggest what the owner should check first. Try approving the offer, then change the number or switch Pages.</p>
+  <div class="experiment inbox" id="review">
+  <small>01 / Choose a fictional post</small>
+  <div class="lead-row"><button data-draft="Save 15 percent on prints until Sunday">Offer</button><button data-draft="Join our evening workshop at 6 PM">Workshop</button><button data-draft="Our studio hours have changed">Hours</button><button data-draft="Workshop tickets are half price">Mixed</button></div>
+  <label>Facebook Page<select id="page"><option>Oak Studio</option><option>Cedar Books</option></select></label>
+  <label>Draft text<textarea id="draft" rows="3" maxlength="600" autocomplete="off">Save 15 percent on prints until Sunday</textarea></label>
+  <small>02 / Suggested review</small>
+  <div aria-live="polite"><strong id="intent"></strong><div id="signals"></div><p id="checks"></p></div>
+  <small>03 / Human decision</small>
+  <div class="lead-row"><button class="primary" id="approve" disabled>Approve locally</button></div>
+  <output id="decision"></output>
+  <details id="handoff" hidden><summary>Inspect approval record</summary><pre id="record"></pre></details>
+  <noscript>Enable JavaScript to run this example.</noscript>
+  <p>Use fictional text. Everything runs in this tab. Nothing is sent to Facebook. Reload to clear the approval.</p></div>
+  <script type="module" src="./draft-review.js"></script>
+  <h2>Why one number matters</h2>
+  <p>The classifier ignores digits. Change 15 to 50 and the suggested checklist stays the same. The approval check reads the entire text, including digits, and the Page you selected. The short code beside the decision shows the first ten characters of its fingerprint. The comparison uses all 64.</p>
+  <p>Switch back to the exact approved draft and Page before approving anything else. The approval matches again. This demo remembers a single approval in memory. My bot stores a record for each draft and checks the reviewer, time and automation settings before an action can proceed.</p>
+  <h2>Where this fits into a business</h2>
+  <p>A studio manager could review offers for prices and workshop posts for missing booking details. The checklist is a prompt for that person. It cannot verify a price or look up a booking link. A production integration would also enforce access on the server and record the publishing response separately.</p>
+  <p>See <a href="./testing-draft-classifier.html">where the model gets a sale wrong</a> or walk through the <a href="./facebook-bot.html#example">two-Page approval workflow</a>.</p>
+  <div class="actions"><a class="primary" href="./facebook-bot.html">Explore the Page Bot ↗</a><a href="mailto:ms835857@gmail.com?subject=AI%20draft%20review%20for%20Facebook%20Pages">Discuss a project ↗</a></div>
+  <aside><small>More from Dev_Handyman</small><br><a href="./website-lead-automation.html">How to send website leads to a CRM without duplicates →</a></aside></main></body></html>

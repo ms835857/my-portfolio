@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Testing a text classifier with a cancelled sale | Dev_Handyman</title>
+<meta name="description" content="Reproduce a naive Bayes classification error in JavaScript and see how to test uncertain inputs and approval changes separately.">
+<link rel="canonical" href="https://ms835857.github.io/my-portfolio/testing-draft-classifier.html">
+<link rel="icon" href="./favicon-brand.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./measurement.css">
+<script defer src="./measurement.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dev_Handyman">
+<meta property="og:title" content="Testing a text classifier with a cancelled sale | Dev_Handyman">
+<meta property="og:description" content="Reproduce a naive Bayes classification error in JavaScript and see how to test uncertain inputs and approval changes separately.">
+<meta property="og:url" content="https://ms835857.github.io/my-portfolio/testing-draft-classifier.html">
+<meta property="og:image" content="https://ms835857.github.io/my-portfolio/dev-handyman.png">
+<meta property="og:image:alt" content="Dev_Handyman by Muhammad Saad — Websites, mobile apps and automation">
+<meta name="twitter:site" content="@ms18833">
+<meta name="twitter:creator" content="@ms18833">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"url":"https://ms835857.github.io/my-portfolio/testing-draft-classifier.html","@type":"TechArticle","name":"Testing a text classifier with a cancelled sale","headline":"Testing a text classifier with a cancelled sale","description":"Reproduce a naive Bayes classification error in JavaScript and see how to test uncertain inputs and approval changes separately.","author":{"@type":"Person","@id":"https://ms835857.github.io/my-portfolio/#saad","name":"Muhammad Saad","alternateName":"Dev_Handyman","jobTitle":"Freelance web and mobile app developer","url":"https://ms835857.github.io/my-portfolio/","brand":{"@type":"Brand","name":"Dev_Handyman","sameAs":["https://www.instagram.com/dev_handyman/","https://www.facebook.com/profile.php?id=61597915295888"]},"sameAs":["https://www.linkedin.com/in/muhammad-saad-webdev/","https://github.com/ms835857","https://x.com/ms18833"]},"mainEntityOfPage":"https://ms835857.github.io/my-portfolio/testing-draft-classifier.html","inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dev_Handyman","item":"https://ms835857.github.io/my-portfolio/"},{"@type":"ListItem","position":2,"name":"Testing a text classifier with a cancelled sale","item":"https://ms835857.github.io/my-portfolio/testing-draft-classifier.html"}]}]}</script>
+  <link rel="preload" as="font" href="./fonts/poppins-latin-600-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./fonts/poppins.css"><link rel="stylesheet" href="./services.css"><link rel="stylesheet" href="./articles.css">
+  </head><body><header><a class="brand" href="./"><img src="./assets/images/my-avatar.png" width="200" height="196" alt=""><span>Dev_Handyman<small>Muhammad Saad</small></span></a><nav><a href="./">Portfolio ↗</a></nav></header>
+  <main class="reading"><div class="tag">Machine learning · JavaScript</div><h1>Testing a text classifier with a cancelled sale</h1>
+  <p class="credit">By Muhammad Saad · Dev_Handyman · <a href="https://x.com/ms18833" rel="me">@ms18833 on X</a></p>
+  <p>Paste “This is not a sale. No discount today.” into my <a href="./ai-draft-review.html#review">Facebook draft reviewer</a>. It suggests a promotion checklist. A human sees a correction. That failure is a useful test of what a model should be allowed to do.</p>
+  <h2>How the model learns</h2>
+  <p>I used 18 fictional English posts, six each for promotions, events and updates. The browser builds a vocabulary and counts each word once per training post. Each class starts equally likely. For every familiar word, the model adds a log score to each class.</p>
+  <pre><code>score += Math.log(
+  (wordCountInClass + 1) /
+  (totalTokensInClass + vocabularySize)
+)</code></pre>
+  <p>Adding one gives an unseen word within a class a finite score. The model drops words outside its vocabulary. In the cancelled sale, “sale” and “discount” both support Promotion. The training set never taught it “no” or “not”, and the model ignores word order.</p>
+  <h2>Three probes to repeat</h2>
+  <ol><li><strong>“Purple skies”</strong> has no familiar words. The result is manual review.</li>
+  <li><strong>“Workshop tickets are half price”</strong> mixes event and offer language. It also goes to manual review.</li>
+  <li><strong>“This is not a sale. No discount today.”</strong> clears both checks and still gets the intent wrong. Use it as a regression case when testing a replacement model.</li></ol>
+  <p>The suggested class needs two supporting words and a log score lead of at least log(2). These are prototype settings. I would measure missed corrections and unnecessary reviews against a separate, labelled set of real posts before using them on a team.</p>
+  <h2>Test approval independently</h2>
+  <p>Approve the 15 percent offer and replace 15 with 50. The class stays the same. The exact approval fingerprint changes. Keeping those assertions separate lets me replace the model without giving it publishing authority.</p>
+  <p>Run <code>node --test scripts/draft.test.mjs</code> with Node 22 from the <a href="https://github.com/ms835857/my-portfolio/blob/master/scripts/draft.test.mjs">test repository</a>. The <a href="https://github.com/ms835857/my-portfolio/blob/master/public/draft-model.js">model and all training examples</a> fit in one module. See also <a href="./facebook-automation.html">why scheduling needs its own record</a>.</p>
+  <div class="actions"><a class="primary" href="./ai-draft-review.html#review">Try the classifier ↗</a><a href="mailto:ms835857@gmail.com?subject=Testing%20a%20text%20classifier%20with%20a%20cancelled%20sale">Discuss a project ↗</a></div>
+  <aside><small>More from Dev_Handyman</small><br><a href="./website-lead-automation.html">How to send website leads to a CRM without duplicates →</a></aside></main></body></html>

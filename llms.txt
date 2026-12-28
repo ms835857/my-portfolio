@@ -6,6 +6,8 @@
 - [Business websites](https://ms835857.github.io/my-portfolio/web-development.html)
 - [Workflow automation](https://ms835857.github.io/my-portfolio/workflow-automation.html)
 - [Mobile apps](https://ms835857.github.io/my-portfolio/mobile-app-development.html)
+[Review a Facebook draft](https://ms835857.github.io/my-portfolio/ai-draft-review.html#review) with a local naive Bayes model and [reproduce a classification error](https://ms835857.github.io/my-portfolio/testing-draft-classifier.html).
+
 - [Lead routing simulator](https://ms835857.github.io/my-portfolio/website-lead-automation.html)
 - [Z-Tour](https://ms835857.github.io/my-portfolio/z-tour-threejs.html)
 - [AI automation and rule-based workflows](https://ms835857.github.io/my-portfolio/workflow-automation.html#ai-automation)

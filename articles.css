@@ -28,3 +28,12 @@
 #tasks{padding-left:0;font-size:14px;max-height:210px;overflow:auto}
 #tasks li{border-top:1px solid var(--line);padding:10px 0;margin:0}
 @media(max-width:510px){.lead-row button{flex:1;padding:10px;font-size:13px}.lead-row label{min-width:100%}#totals span{min-width:40%}}
+#review textarea{box-sizing:border-box;background:#101012;color:inherit;display:block;width:100%;font:inherit;padding:12px;border:1px solid #777;border-radius:10px;resize:vertical}
+#review label,#review small,#intent{display:block;margin-top:15px}
+#review small{color:var(--gold);letter-spacing:.05em}
+#intent{font-size:1.35rem}
+#signals,#review summary{color:#ccc;font-size:.87rem}
+#review summary{cursor:pointer;margin-top:12px}
+#review button:focus-visible,#review textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#review{overflow-wrap:anywhere}
+#review pre{word-break:break-word}
