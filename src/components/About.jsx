@@ -87,7 +87,7 @@ const About = ({ activeDomain = 'all' }) => {
           Websites, mobile apps and workflow automation
         </h1>
         <p className="hero-subheadline">
-          I help small businesses and agencies launch websites, build mobile apps and automate repetitive work with Python. <strong>Available for remote projects worldwide.</strong>
+          I’m a freelance web developer in Islamabad, Pakistan. I build mobile apps and automate repetitive work with Python and APIs. <strong>Available for remote projects worldwide.</strong>
         </p>
         <div className="hero-cta-group">
           <button className="btn-hero-primary" onClick={() => scrollToSection('portfolio')}>
@@ -110,6 +110,7 @@ const About = ({ activeDomain = 'all' }) => {
         </div>
         <h2 className="h3 service-title" style={{marginTop: '24px'}}>Technical articles</h2>
         <div className="demo-links">
+          <a href="./workflow-automation.html#ai-automation">When to use AI automation →</a>
           <a href="./website-lead-automation.html">Website leads to CRM · Live demo →</a>
           <a href="./z-tour-threejs.html">Filtering a 3D travel graph →</a>
           <a href="./facebook-automation.html">Automating Facebook approvals →</a>

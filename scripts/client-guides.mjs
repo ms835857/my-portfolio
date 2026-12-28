@@ -35,7 +35,23 @@ const guides = {
 export function clientGuide(slug) {
   const [question,answer,title,items,note] = guides[slug]
   const id = slug==='workflow-automation'?'lead-checklist':'project-checklist'
-  return `<section class="guide" id="${id}">
+  const aiGuide = slug === 'workflow-automation' ? `
+    <section id="ai-automation">
+      <h2>When does AI automation make sense for a small business?</h2>
+      <p>Use a rule when the input is predictable. If a customer selects “Request a quote”, a webhook can send the form straight to sales. AI can help when the request arrives as a paragraph and someone has to interpret it.</p>
+      <div class="pair">
+        <section><small>Example enquiry</small><h3>One message, two tasks</h3>
+          <p>“We need a booking page by Friday. Can you also check why our existing contact form stopped sending emails?”</p>
+          <p>An AI assistant could suggest two labels, website development and urgent support. A person confirms the deadline and checks the fault before promising a fix.</p>
+        </section>
+        <section><small>First pilot</small><h3>Test before handing over decisions</h3>
+          <p>Start with anonymised examples your team has already classified. Compare the suggested labels with your answers, count missed requests and send unclear cases for review.</p>
+          <p>Keep duplicate detection and retries in code. <a href="./website-lead-automation.html#demo">Try those rules in the CRM simulator</a>. The demo uses sample data and makes no AI calls.</p>
+        </section>
+      </div>
+      <p>For a similar review process, see <a href="./facebook-bot.html">my Facebook Page Bot prototype</a> and <a href="./facebook-automation.html">how approval works before scheduling</a>.</p>
+    </section>` : ''
+  return `${aiGuide}<section class="guide" id="${id}">
     <h2>${question}</h2><p>${answer}</p>
     <fieldset><legend>${title}</legend>
       ${items.map((item,i)=>`<div><input type="checkbox" id="task-${i}"><label for="task-${i}">${item}</label></div>`).join('')}

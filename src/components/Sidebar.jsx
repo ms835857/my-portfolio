@@ -104,6 +104,11 @@ const Sidebar = ({ isProjectMode, projects, activeProjectIndex, onProjectSelect,
           <>
             <div className="separator"></div>
             <ul className="social-list">
+              <li className="social-item">
+                <a className="social-link" href="https://x.com/ms18833" rel="me" aria-label="Muhammad Saad on X" title="Dev_Handyman on X">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.5 8.6L23.3 22h-6.9L11 15l-6.1 7H1.7l7.8-8.9L1 2h7.1l4.9 6.5L18.9 2Zm-1.1 18h1.9L7 3.9H5L17.8 20Z"/></svg>
+                </a>
+              </li>
               <li className="social-item"><a className="social-link" aria-label="Dev_Handyman on Instagram" href="https://www.instagram.com/dev_handyman/"><ion-icon name="logo-instagram"></ion-icon></a></li>
               <li className="social-item"><a className="social-link" aria-label="DevHandyman on Facebook" href="https://www.facebook.com/profile.php?id=61597915295888"><ion-icon name="logo-facebook"></ion-icon></a></li>
               <li className="social-item">

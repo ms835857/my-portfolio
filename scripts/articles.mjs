@@ -79,7 +79,7 @@ export function renderArticle(a, tags, other) {
   <link rel="stylesheet" href="./fonts/poppins.css"><link rel="stylesheet" href="./services.css"><link rel="stylesheet" href="./articles.css">
   </head><body><header><a class="brand" href="./"><img src="./assets/images/my-avatar.png" width="200" height="196" alt=""><span>Dev_Handyman<small>Muhammad Saad</small></span></a><nav><a href="./">Portfolio ↗</a></nav></header>
   <main class="reading"><div class="tag">${a.topic}</div><h1>${a.name}</h1>
-  <p class="credit">By Muhammad Saad · Dev_Handyman</p>
+  <p class="credit">By Muhammad Saad · Dev_Handyman · <a href="https://x.com/ms18833" rel="me">@ms18833 on X</a></p>
   ${a.body}
   <div class="actions"><a class="primary" href="${a.target}">${a.action} ↗</a><a href="mailto:ms835857@gmail.com?subject=${encodeURIComponent(a.name)}">Discuss a project ↗</a></div>
   <aside><small>More from Dev_Handyman</small><br><a href="./${other.slug}.html">${other.name} →</a></aside></main></body></html>`
