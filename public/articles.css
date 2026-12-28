@@ -37,3 +37,7 @@
 #review button:focus-visible,#review textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #review{overflow-wrap:anywhere}
 #review pre{word-break:break-word}
+@media(max-width:510px){
+  #review .lead-row:first-of-type{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #review .lead-row:first-of-type button{white-space:nowrap}
+}
