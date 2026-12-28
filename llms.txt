@@ -8,3 +8,7 @@
 - [Mobile apps](https://ms835857.github.io/my-portfolio/mobile-app-development.html)
 - [Lead routing simulator](https://ms835857.github.io/my-portfolio/website-lead-automation.html)
 - [Z-Tour](https://ms835857.github.io/my-portfolio/z-tour-threejs.html)
+- [AI automation and rule-based workflows](https://ms835857.github.io/my-portfolio/workflow-automation.html#ai-automation)
+- [Facebook Page Bot in development](https://ms835857.github.io/my-portfolio/facebook-bot.html)
+- [Facebook content approvals](https://ms835857.github.io/my-portfolio/facebook-automation.html)
+- [Muhammad Saad on X](https://x.com/ms18833)
