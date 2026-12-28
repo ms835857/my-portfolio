@@ -2,6 +2,8 @@
 
 [Explore my portfolio](https://ms835857.github.io/my-portfolio/) for small business websites, mobile apps and workflow automation.
 
+[Review a Facebook draft](https://ms835857.github.io/my-portfolio/ai-draft-review.html#review) with a local naive Bayes model and [reproduce a classification error](https://ms835857.github.io/my-portfolio/testing-draft-classifier.html).
+
 [Try the lead routing demo](https://ms835857.github.io/my-portfolio/website-lead-automation.html#demo) to test duplicate submissions, routing and a CRM outage with fictional enquiries.
 
 ## Practical project checklists

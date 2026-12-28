@@ -46,7 +46,7 @@ export function clientGuide(slug) {
         </section>
         <section><small>First pilot</small><h3>Test before handing over decisions</h3>
           <p>Start with anonymised examples your team has already classified. Compare the suggested labels with your answers, count missed requests and send unclear cases for review.</p>
-          <p>Keep duplicate detection and retries in code. <a href="./website-lead-automation.html#demo">Try those rules in the CRM simulator</a>. The demo uses sample data and makes no AI calls.</p>
+          <p><a href="./ai-draft-review.html#review">Try AI draft review for Facebook Pages</a> and see <a href="./testing-draft-classifier.html">how the model handles mixed messages</a>.</p><p>Keep duplicate detection and retries in code. <a href="./website-lead-automation.html#demo">Try those rules in the CRM simulator</a>. The demo uses sample data and makes no AI calls.</p>
         </section>
       </div>
       <p>For a similar review process, see <a href="./facebook-bot.html">my Facebook Page Bot prototype</a> and <a href="./facebook-automation.html">how approval works before scheduling</a>.</p>
