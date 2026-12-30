@@ -1,5 +1,7 @@
 https://ms835857.github.io/my-portfolio/
 https://ms835857.github.io/my-portfolio/ai-draft-review.html
+https://ms835857.github.io/my-portfolio/devhandyman-crm/
+https://ms835857.github.io/my-portfolio/devhandyman-crm/privacy.html
 https://ms835857.github.io/my-portfolio/facebook-automation.html
 https://ms835857.github.io/my-portfolio/facebook-bot.html
 https://ms835857.github.io/my-portfolio/mobile-app-development.html
