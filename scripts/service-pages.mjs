@@ -119,6 +119,7 @@ for (const file of readdirSync('dist').filter(f=>f.endsWith('.html')).sort()) {
 }
 if (!urls.includes(base) || urls.length < pages.length+2+articles.length)
   throw new Error('Incomplete sitemap')
+urls.push(base+'devhandyman-crm/', base+'devhandyman-crm/privacy.html')
 urls.sort()
 writeFileSync('dist/sitemap.txt', urls.join('\n')+'\n')
 writeFileSync('dist/sitemap.xml', [

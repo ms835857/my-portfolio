@@ -111,6 +111,7 @@ const About = ({ activeDomain = 'all' }) => {
         <h2 className="h3 service-title" style={{marginTop: '24px'}}>Technical articles</h2>
         <div className="demo-links">
           <a href="./workflow-automation.html#ai-automation">When to use AI automation →</a>
+          <a href="./devhandyman-crm/">How I track proposal replies in Gmail →</a>
           <a href="./ai-draft-review.html">AI draft review · Facebook Page Bot →</a>
           <a href="./testing-draft-classifier.html">Testing the draft classifier →</a>
           <a href="./website-lead-automation.html">Website leads to CRM · Live demo →</a>
