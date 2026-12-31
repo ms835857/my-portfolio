@@ -1,0 +1,43 @@
+name: Publish Dev_Handyman
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/master' && github.repository == 'ms835857/my-portfolio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint && npm run build && node scripts/cloudflare.mjs
+      - name: Check public build
+        run: |
+          test -s dist-pages/z-tour-research.pdf
+          grep -q 'https://devhandyman.pages.dev/research</loc>' dist-pages/sitemap.xml
+          grep -q 'google-site-verification' dist-pages/index.html
+          test ! -e dist-pages/devhandyman-crm
+      - name: Install deployment CLI
+        run: npm install --prefix "$RUNNER_TEMP/publisher" --no-audit --no-fund wrangler@4.177.0
+      - name: Publish static files
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Set CLOUDFLARE_API_TOKEN before publishing"; exit 1; }
+          "$RUNNER_TEMP/publisher/node_modules/.bin/wrangler" pages deploy dist-pages --project-name devhandyman --branch master
