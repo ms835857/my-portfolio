@@ -1,3 +1,4 @@
+import './Brief.css';
 import React, { useState, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -6,8 +7,12 @@ import { useGSAP } from '@gsap/react';
 gsap.registerPlugin(ScrollTrigger);
 
 const Contact = () => {
-  const [form, setForm] = useState({ fullname: '', email: '', message: '' });
-  const isValid = form.fullname !== '' && form.email !== '' && form.message !== '';
+  const empty = { fullname: '', email: '', service: '', message: '', website: '', consent: false }
+  const [form, setForm] = useState(empty)
+  const [status, setStatus] = useState('')
+  const [busy, setBusy] = useState(false)
+  const live = window.location.hostname === 'devhandyman.pages.dev'
+  const isValid = form.fullname.trim().length >= 2 && form.email.trim() && form.message.trim().length >= 15 && form.service && form.consent
   const containerRef = useRef(null);
   const titleRef = useRef(null);
   const formRef = useRef(null);
@@ -40,19 +45,33 @@ const Contact = () => {
     });
   }, { dependencies: [], revertOnUpdate: true });
 
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
+  const handleChange = ({target}) => {
+    setStatus('')
+    setForm({...form, [target.name]: target.type === 'checkbox' ? target.checked : target.value})
+  }
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!isValid) return;
-    const phone = '923267671152';
-    const text = encodeURIComponent(
-      `Hello! I'm ${form.fullname} (${form.email}).\n\n${form.message}`
-    );
-    window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
-  };
+  const handleSubmit = async e => {
+    e.preventDefault()
+    if (!live || busy || !isValid) return
+    setBusy(true)
+    setStatus('Sending your brief…')
+    try {
+      const response = await fetch('/api/enquiry', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({...form, fullname: form.fullname.trim(), email: form.email.trim(), message: form.message.trim()}),
+        signal: AbortSignal.timeout(15000)
+      })
+      if (response.status === 429) return setStatus('Too many requests. Please try later or email me directly.')
+      if (response.status === 400) return setStatus('Please check your email and project details, then try again.')
+      if (response.status !== 202) throw Error()
+      const {reference} = await response.json()
+      if (!/^[a-f0-9]{8}$/.test(reference)) throw Error()
+      setForm(empty)
+      setStatus('Thank you. Your brief was received for review. Reference ' + reference.toUpperCase() + '.')
+    } catch {
+      setStatus('I couldn’t confirm delivery. Your text is still here. Retry or use the email link above.')
+    } finally { setBusy(false) }
+  }
 
   const whatsappPhone = '923267671152';
 
@@ -102,45 +121,34 @@ const Contact = () => {
         </a>
       </div>
 
-      <div className="contact-form" ref={formRef}>
-        <h3 className="h3 form-title">Draft a WhatsApp message</h3>
-        <form className="form" onSubmit={handleSubmit}>
-          <div className="input-wrapper">
-            <input
-              type="text"
-              name="fullname"
-              className="form-input"
-              placeholder="Your Name / Company"
-              required
-              value={form.fullname}
-              onChange={handleChange}
-            />
-            <input
-              type="email"
-              name="email"
-              className="form-input"
-              placeholder="Email Address"
-              required
-              value={form.email}
-              onChange={handleChange}
-            />
-          </div>
-          <textarea
-            name="message"
-            className="form-input"
-            placeholder="Tell me about your project vision, timeline, and goals..."
-            required
-            value={form.message}
-            onChange={handleChange}
-          ></textarea>
-          <button className="form-btn" type="submit" disabled={!isValid} style={{ width: '100%', justifyContent: 'center' }}>
-            <ion-icon name="paper-plane-outline"></ion-icon>
-            <span>Review in WhatsApp</span>
-          </button>
+      {live ? <div className="contact-form" ref={formRef}>
+        <h3 className="h3 form-title">Send a project brief</h3>
+        <form className="form brief" onSubmit={handleSubmit} method="post" action="/api/enquiry">
+          <fieldset disabled={busy}>
+            <div className="input-wrapper">
+              <label>Your name or company<input name="fullname" autoComplete="name" required minLength={2} maxLength={80} className="form-input" value={form.fullname} onChange={handleChange}/></label>
+              <label>Reply email<input type="email" autoComplete="email" name="email" required maxLength={254} className="form-input" value={form.email} onChange={handleChange}/></label>
+            </div>
+            <label>What do you need?
+              <select name="service" required className="form-input" value={form.service} onChange={handleChange}>
+                <option disabled value="">Choose a service</option>
+                {['Website','Mobile app','Automation','Other'].map(s=><option key={s}>{s}</option>)}
+              </select>
+            </label>
+            <label>Project details · 15–2,500 characters
+              <textarea name="message" className="form-input" required minLength={15} maxLength={2500} placeholder="What should change, and when do you need it? Please leave out passwords and sensitive information." value={form.message} onChange={handleChange}/>
+            </label>
+            <input hidden name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={handleChange}/>
+            <label className="consent"><input type="checkbox" name="consent" required checked={form.consent} onChange={handleChange}/>
+              <span>I agree to Muhammad Saad storing my brief and contacting me about this project.</span>
+            </label>
+            <p>Cloudflare queues your brief for transfer to my private CRM on Oracle in Dubai. Unanswered, unprocessed briefs expire after 90 days. Backups may persist longer. Email ms835857@gmail.com to request deletion.</p>
+            <button className="form-btn" type="submit" disabled={!isValid || busy}><span>{busy ? 'Sending…' : 'Send project brief →'}</span></button>
+          </fieldset>
+          <p role="status" aria-live="polite">{status}</p>
         </form>
-      </div>
+      </div> : <a className="form-btn" href="https://devhandyman.pages.dev/#contact">Send a project brief ↗</a>}
     </div>
-  );
-};
-
-export default Contact;
+  )
+}
+export default Contact

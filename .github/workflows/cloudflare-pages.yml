@@ -24,7 +24,7 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm ci --no-audit --no-fund
-      - run: npm run lint && npm run build && node scripts/cloudflare.mjs
+      - run: node tests/enquiry.mjs && npm run lint && npm run build && node scripts/cloudflare.mjs
       - name: Check public build
         run: |
           test -s dist-pages/z-tour-research.pdf

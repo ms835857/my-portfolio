@@ -37,6 +37,7 @@
         tag('event','contact_click',{channel:href.startsWith('mailto:')?'email':href.includes('wa.me')?'whatsapp':'instagram'})
     })
   }
+  document.addEventListener('focusin', e => { if (e.target.closest?.('.brief')) display(false) })
   toggle.onclick=()=>{display(true);panel.querySelector('button').focus()}
   panel.onclick=e=>{
     const next=e.target.dataset.answer

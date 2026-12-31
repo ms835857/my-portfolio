@@ -1,0 +1,10 @@
+{
+  "name": "devhandyman",
+  "pages_build_output_dir": "./dist-pages",
+  "compatibility_date": "2026-01-01",
+  "d1_databases": [{
+    "binding": "INBOX",
+    "database_name": "devhandyman-enquiries",
+    "database_id": "38448f4f-e962-423a-b5db-5a6f8de43cc6"
+  }]
+}
