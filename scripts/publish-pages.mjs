@@ -1,10 +1,10 @@
 // Keep credentials in process memory. Never evaluate pasted text or print it.
 import {spawnSync} from 'node:child_process'
 const input=(process.env.CLOUDFLARE_API_TOKEN || '').trim()
-const tokenPattern=/^[A-Za-z0-9._~-]{32,256}$/
-const value=input.match(/(?:^|[\s"'])Bearer\s+([A-Za-z0-9._~-]+)(?=[\s"']|$)/i)?.[1] ??
- input.replace(/^CLOUDFLARE_API_TOKEN\s*=\s*/i,'').replace(/^["']|["']$/g,'').trim()
-if(!tokenPattern.test(value)) {
+// Cloudflare user tokens have a cfut_ prefix. Accept one token even in a copied example.
+const matches=input.match(/(?<![A-Za-z0-9_])cfut_[a-zA-Z0-9_-]{40,80}(?![a-zA-Z0-9_-])/g) || []
+const value=matches.length===1 ? matches[0] : ''
+if(!value) {
  console.error('::error::GitHub secret does not contain a single Cloudflare API token in a supported format. Verify the secret value.')
  process.exit(1)
 }
