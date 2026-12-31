@@ -39,5 +39,4 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_SEND_METRICS: 'false'
         run: |
-          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Set CLOUDFLARE_API_TOKEN before publishing"; exit 1; }
-          "$RUNNER_TEMP/publisher/node_modules/.bin/wrangler" pages deploy dist-pages --project-name devhandyman --branch master
+          node scripts/publish-pages.mjs
