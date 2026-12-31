@@ -1,6 +1,8 @@
 export function research(meta,owner) {
  const name='Research and engineering notes'
  const notes=[
+ ['form-to-private-crm','Website integration','When a CRM goes offline','How a saved reference and a delivery receipt keep retries from creating duplicate leads.'],
+ ['flutter-checkout','Flutter and Firebase','Two shoppers, one item','What happens when two customers try to buy the last unit at once?'],
  ['z-tour-threejs','Three.js + D3','Filtering a 3D travel map','What happens to a route when a budget filter hides one of its destinations?'],
  ['testing-draft-classifier','AI testing','When a cancelled sale looks like a promotion','A test case for deciding which Facebook drafts need a second look.'],
  ['facebook-automation','Workflow design','Approving a post before scheduling it','How the Facebook Page Bot keeps a suggested caption separate from a publishing decision.']]

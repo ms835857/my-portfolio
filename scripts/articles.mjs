@@ -1,6 +1,8 @@
 import {draftArticles} from './draft-articles.mjs'
 import {leadArticle} from './lead-article.mjs'
+import {cases} from './cases.mjs'
 export const articles = [
+  ...cases,
   leadArticle,
   ...draftArticles,
   {

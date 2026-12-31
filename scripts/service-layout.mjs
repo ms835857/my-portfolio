@@ -70,7 +70,7 @@ export function layout(slug,tags,desc,body,brief,menu){
  ${body}
  <section class="brief" id="contact"><div class="tag">Remote projects worldwide</div><h2>Request a project estimate</h2><p>${brief}</p>
  <p><b>What affects the estimate?</b> ${prompt}</p><p><b>Suggested handover</b> · ${handover}</p>
- <div class="actions"><a class="primary" href="${email}">Email Muhammad Saad ↗</a><a href="https://www.instagram.com/dev_handyman/">Instagram ↗</a><a href="https://x.com/ms18833" rel="me">Saad on X ↗</a></div>
+ <div class="actions"><a class="primary" href="./#contact">Send a project brief ↗</a><a href="${email}">Email Muhammad Saad ↗</a><a href="https://www.instagram.com/dev_handyman/">Instagram ↗</a><a href="https://x.com/ms18833" rel="me">Saad on X ↗</a></div>
  <p>ms835857@gmail.com</p></section></main>
  <footer><a href="./">Portfolio</a>${menu}</footer></body></html>`
 }

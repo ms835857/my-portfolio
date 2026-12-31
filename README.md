@@ -1,17 +1,17 @@
 # Muhammad Saad · Dev_Handyman
 
-[Explore my portfolio](https://ms835857.github.io/my-portfolio/) for small business websites, mobile apps and workflow automation.
+[Explore my portfolio](https://devhandyman.pages.dev/) for small business websites, mobile apps and workflow automation.
 
-[Review a Facebook draft](https://ms835857.github.io/my-portfolio/ai-draft-review.html#review) with a local naive Bayes model and [reproduce a classification error](https://ms835857.github.io/my-portfolio/testing-draft-classifier.html).
+[Review a Facebook draft](https://devhandyman.pages.dev/ai-draft-review#review) with a local naive Bayes model and [reproduce a classification error](https://devhandyman.pages.dev/testing-draft-classifier).
 
-[Try the lead routing demo](https://ms835857.github.io/my-portfolio/website-lead-automation.html#demo) to test duplicate submissions, routing and a CRM outage with fictional enquiries.
+[Try the lead routing demo](https://devhandyman.pages.dev/website-lead-automation#demo) to test duplicate submissions, routing and a CRM outage with fictional enquiries.
 
 ## Practical project checklists
 
-- [Contact form repair](https://ms835857.github.io/my-portfolio/web-development.html#project-checklist) follows a test message from a phone to the inbox.
-- [Website form to CRM](https://ms835857.github.io/my-portfolio/workflow-automation.html#lead-checklist) covers duplicate submissions, repeat customers and retries.
-- [Mobile app prototype testing](https://ms835857.github.io/my-portfolio/mobile-app-development.html#project-checklist) helps decide when a working build is needed.
-- [Facebook Page Bot](https://ms835857.github.io/my-portfolio/facebook-bot.html) is a personal project in development. Try a simulated draft approval without connecting Facebook.
+- [Contact form repair](https://devhandyman.pages.dev/web-development#project-checklist) follows a test message from a phone to the inbox.
+- [Website form to CRM](https://devhandyman.pages.dev/workflow-automation#lead-checklist) covers duplicate submissions, repeat customers and retries.
+- [Mobile app prototype testing](https://devhandyman.pages.dev/mobile-app-development#project-checklist) helps decide when a working build is needed.
+- [Facebook Page Bot](https://devhandyman.pages.dev/facebook-bot) is a personal project in development. Try a simulated draft approval without connecting Facebook.
 
 ## Development
 

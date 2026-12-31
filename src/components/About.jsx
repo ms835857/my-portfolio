@@ -116,6 +116,8 @@ const About = ({ activeDomain = 'all' }) => {
           <a href="./ai-draft-review.html">AI draft review · Facebook Page Bot →</a>
           <a href="./testing-draft-classifier.html">Testing the draft classifier →</a>
           <a href="./website-lead-automation.html">Website leads to CRM · Live demo →</a>
+          <a href="./form-to-private-crm.html">Keeping enquiries during a CRM outage →</a>
+          <a href="./flutter-checkout.html">Testing a Flutter checkout →</a>
           <a href="./z-tour-threejs.html">Filtering a 3D travel graph →</a>
           <a href="./facebook-automation.html">Automating Facebook approvals →</a>
         </div>

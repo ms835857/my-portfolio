@@ -15,3 +15,6 @@
 - [Facebook content approvals](https://ms835857.github.io/my-portfolio/facebook-automation.html)
 - [Muhammad Saad on X](https://x.com/ms18833)
 - [Research and engineering notes](https://ms835857.github.io/my-portfolio/research.html) — Z-Tour travel research and technical articles.
+
+- [Enquiry delivery case study](https://ms835857.github.io/my-portfolio/form-to-private-crm.html)
+- [KisanSaathi checkout tests](https://ms835857.github.io/my-portfolio/flutter-checkout.html)

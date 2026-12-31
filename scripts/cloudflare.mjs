@@ -25,3 +25,18 @@ for(const file of readdirSync('dist',{recursive:true,withFileTypes:true})){
 }
 writeFileSync(target+'/robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'sitemap.xml\n')
 writeFileSync(target+'/404.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page unavailable | Dev_Handyman</title><main><h1>Page unavailable</h1><a href="/">Visit Muhammad Saad’s portfolio</a> · <a href="/research">Research library</a></main></html>')
+
+// Fail before publishing if either sitemap disagrees with the final clean URLs.
+const output = file => readFileSync(target+'/'+file,'utf8')
+const expected = [origin,...slugs.map(file=>origin+file.slice(0,-5))].sort()
+for(const urls of [
+ output('sitemap.txt').trim().split(/\r?\n/),
+ Array.from(output('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g),m=>m[1])
+]){
+ if(JSON.stringify(urls.sort())!==JSON.stringify(expected)) throw Error('Sitemap URL mismatch')
+}
+for(const url of expected){
+ const html=output((url.slice(origin.length)||'index')+'.html')
+ if(!html.includes('<link rel="canonical" href="'+url+'"') || /<meta[^>]*noindex/i.test(html)) throw Error('Check indexability of '+url)
+}
+console.log('Validated both sitemaps and canonical URLs for '+expected.length+' pages')
