@@ -35,7 +35,7 @@ export const projects = [
     "Tailwind CSS"
   ],
   "links": {
-    "live": "/z-tour/",
+    "live": "https://ms835857.github.io/z-tour/",
     "github": "https://github.com/ms835857/z-tour"
   }
 },

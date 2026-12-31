@@ -106,9 +106,10 @@ const About = ({ activeDomain = 'all' }) => {
         <h2 className="h3 service-title">Explore my projects</h2>
         <div className="demo-links">
           <a href="./facebook-bot.html">Facebook Page bot · In development ↗</a>
-          <a href="/z-tour/">Z-Tour travel explorer ↗</a>
+          <a href="https://ms835857.github.io/z-tour/">Z-Tour travel explorer ↗</a>
         </div>
-        <h2 className="h3 service-title" style={{marginTop: '24px'}}>Technical articles</h2>
+        <h2 className="h3 service-title" style={{marginTop: '24px'}}>Research and technical articles</h2>
+        <div className="demo-links"><a href="./research.html">Research library · Z-Tour report and engineering notes →</a></div>
         <div className="demo-links">
           <a href="./workflow-automation.html#ai-automation">When to use AI automation →</a>
           <a href="./devhandyman-crm/">How I track proposal replies in Gmail →</a>

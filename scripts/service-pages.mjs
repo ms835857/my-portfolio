@@ -1,3 +1,4 @@
+import {research} from "./research.mjs"
 import {articles, renderArticle} from './articles.mjs'
 import {clientGuide} from './client-guides.mjs'
 import {layout} from './service-layout.mjs'
@@ -100,6 +101,7 @@ for(const article of articles){
  writeFileSync('dist/'+path,renderArticle(article,tags,articles.find(a=>a!==article)))
 }
 
+writeFileSync("dist/research.html", research(meta,owner))
 // Only include public HTML pages that explicitly declare their own canonical URL.
 const urls = []
 for (const file of readdirSync('dist').filter(f=>f.endsWith('.html')).sort()) {

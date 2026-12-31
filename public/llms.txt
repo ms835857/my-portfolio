@@ -14,3 +14,4 @@
 - [Facebook Page Bot in development](https://ms835857.github.io/my-portfolio/facebook-bot.html)
 - [Facebook content approvals](https://ms835857.github.io/my-portfolio/facebook-automation.html)
 - [Muhammad Saad on X](https://x.com/ms18833)
+- [Research and engineering notes](https://ms835857.github.io/my-portfolio/research.html) — Z-Tour travel research and technical articles.
