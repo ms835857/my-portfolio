@@ -46,6 +46,17 @@ function App() {
     window.history.replaceState({}, '', url.toString());
   };
 
+  useEffect(() => {
+    if (window.location.hash !== '#contact') return
+    let active = true
+    document.fonts.ready.then(() => {
+      if (active && window.location.hash === '#contact') {
+        document.getElementById('contact')?.scrollIntoView({behavior: 'instant', block: 'start'})
+      }
+    })
+    return () => { active = false }
+  }, [])
+
   // Register plugins once
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
