@@ -227,6 +227,7 @@ const Resume = ({ activeDomain = 'all' }) => {
       {filteredSkills.length > 0 && (
         <div className="skill">
           <h3 className="h3 skills-title">My skills</h3>
+          {activeDomain !== 'sales' && <a className="service-page" href="./reverse-engineering.html">Software reverse engineering · Windows installer analysis and application rebuilds →</a>}
           <ul className="skills-list content-card">
             {filteredSkills.map((skill, index) => (
               <li key={index} className="skills-item">

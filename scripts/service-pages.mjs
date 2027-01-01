@@ -5,8 +5,13 @@ import {layout} from './service-layout.mjs'
 import {writeFileSync, readFileSync, readdirSync} from 'node:fs'
 const base='https://ms835857.github.io/my-portfolio/'
 const links=['https://www.instagram.com/dev_handyman/','https://www.facebook.com/profile.php?id=61597915295888','https://www.linkedin.com/in/muhammad-saad-webdev/','https://github.com/ms835857','https://x.com/ms18833']
-const owner={'@type':'Person','@id':base+'#saad',name:'Muhammad Saad',alternateName:'Dev_Handyman',jobTitle:'Freelance web and mobile app developer',url:base,brand:{'@type':'Brand',name:'Dev_Handyman',sameAs:links.slice(0,2)},sameAs:links.slice(2)}
+const owner={'@type':'Person','@id':base+'#saad',name:'Muhammad Saad',alternateName:'Dev_Handyman',knowsAbout:['Software reverse engineering','Application reconstruction','Workflow automation','Mobile app development','Web development'],jobTitle:'Freelance web and mobile app developer',url:base,brand:{'@type':'Brand',name:'Dev_Handyman',sameAs:links.slice(0,2)},sameAs:links.slice(2)}
 const pages=[
+  ['reverse-engineering','Software reverse engineering and application rebuilding','Software Reverse Engineering & Legacy App Rebuilds',
+   'I trace undocumented software, analyse Windows installers and rebuild app features in fresh code. Start with one workflow and a test you can repeat.',
+   'A report the old app still gets right','Imagine replacing a desktop app whose monthly totals differ from the new system by a few cents. I would compare the two outputs on small test orders, varying one line at a time to find out where each system rounds. Then I would rebuild that calculation and give you test cases for both totals and refunds.',
+   'Windows installer analysis','In a static review, the installer filename, Windows version details and embedded MSI named different products. I traced the package layers and documented 265 archive entries without running the executable. That established what was packaged. It could not establish how the program behaves when run.',
+   'See how I test another workflow','./flutter-checkout.html','Describe one feature you need to keep, the software you are authorised to share and what a correct result looks like. Start with a redacted example. Please leave out executables, passwords and customer data.'],
   ['web-development','Small business websites and portfolios','Small Business Website Design & Contact Form Repair',
    'I build responsive websites and portfolios for small businesses. Hire me for a new React site, a mobile layout fix or a contact form repair.',
    'A useful first release','A visitor should be able to see your work, understand the service and contact you from a phone. I start with one page and one action. For a portfolio, that might be a project gallery with a quote request that tells you which project caught their eye.',
@@ -24,11 +29,17 @@ const pages=[
    'Browse my project portfolio','./','Describe the main task, who uses it, the devices you need to support and whether you have an existing backend.']
 ]
 const related = {
+  'reverse-engineering': 'If the old app exports a useful file, a small <a href="./workflow-automation.html">integration</a> may save you the cost of a full rebuild.',
   'web-development': 'Already have a form? I can <a href="./workflow-automation.html">connect website enquiries to your CRM</a> so you can assign a lead without copying the message by hand.',
   'workflow-automation': 'If customers leave the form before submitting, start with the form itself. I can <a href="./web-development.html">repair your website’s contact form</a> and then test the complete enquiry route.',
   'mobile-app-development': 'For occasional bookings, a <a href="./web-development.html">mobile-friendly website</a> may be enough. An app makes more sense when returning users need frequent updates or offline access.'
 }
 const questions = {
+  'reverse-engineering': [
+    ['Can you recreate an application without its original source?', 'Sometimes. I start with one screen, input and result. We agree on what must match, then I write a new implementation and compare both versions. Hidden rules and external services may limit what can be verified.'],
+    ['What can we finish in a weekend?', 'A small investigation can cover one reproducible discrepancy, a behaviour map and a recommendation. Once the cause is clear, we can price a fix or a rebuild separately. Pricing is negotiable.'],
+    ['What can I share?', 'Only software and materials you own or have permission to analyse. I work on compatibility, repair and rebuilding. I do not remove licensing or access controls.']
+  ],
   'web-development': [
     ['Can you fix my current site?', 'Yes. Send the page address, the device you used and what went wrong. For a broken contact form, I check the form, the server response and whether a test message reaches your inbox.'],
     ['What do I need for a portfolio website?', 'Start with your strongest projects, permission to show any client work and a clear way for visitors to contact you. For each project, explain the problem, your role and what changed.']

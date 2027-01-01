@@ -59,6 +59,7 @@ const About = ({ activeDomain = 'all' }) => {
     {title:'Business websites and portfolios',url:'./web-development.html',text:'Build a responsive React interface, add a lead form or repair a broken checkout.',icon:'./assets/images/icon-design.svg',category:'dev'},
     {title:'Mobile app development',url:'./mobile-app-development.html',text:'Build a mobile app around the task your customers need most, from signing in to tracking an order.',icon:'./assets/images/icon-app.svg',category:'dev'},
     {title:'Python automation',url:'./workflow-automation.html',text:'Move data between files, APIs and reports. Flag unexpected records so you can review them.',icon:'./assets/images/icon-dev.svg',category:'dev'},
+    {title:'Reverse engineering',url:'./reverse-engineering.html',text:'Recreate a feature when the documentation is gone. I trace the original behaviour and test the rebuild against your examples.',icon:'./assets/images/icon-dev.svg',category:'dev'},
     {title:'Integration and repair',text:'Trace a failing request across the interface and backend, then add a test for the fix.',icon:'./assets/images/icon-dev.svg',category:'dev'},
     {title:'Sales workflows',text:'Map how inquiries reach your team and design a follow-up process around the tools you already use.',icon:'./assets/images/icon-app.svg',category:'sales'}
   ];

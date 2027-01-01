@@ -1,4 +1,9 @@
 const offers = {
+  'reverse-engineering': ['Software analysis','Reverse engineering','& app rebuilds','What needs to work again?', [
+    ['Recover a missing rule','I compare inputs and outputs to explain how an older app calculates a result or formats a file.'],
+    ['Recreate a feature','I rebuild a screen or workflow in original code, then compare the result with your existing application.'],
+    ['Find a simpler route','If an integration breaks, I check whether a supported export or a small adapter can keep your current tools working.']
+  ], 'What feature needs to match? What examples can you share safely?', 'A map of the behaviour, repeatable checks and any agreed source code. I mark open questions so your next developer knows what still needs testing.'],
   'web-development': ['Web development','Business websites','& portfolios', 'What should visitors be able to do?', [
     ['Request a quote','A service page with examples, an enquiry form and an email confirmation. We’ll submit a test lead together and check your inbox.'],
     ['Explore your work','A gallery with project details and filters. A visitor can open a project on a phone and ask about similar work.'],
@@ -30,7 +35,7 @@ const icons = {
 }
 const icon = key => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[key]}"/></svg>`
 function art(slug) {
- const web=slug==='web-development', phone=slug==='mobile-app-development', flow=slug==='workflow-automation'
+ const web=slug==='web-development', phone=slug==='mobile-app-development', rebuild=slug==='reverse-engineering', flow=rebuild || slug==='workflow-automation'
  const screen=web ? `<div class="browser"><i></i><i></i><i></i></div>
  <svg viewBox="0 0 360 176" class="land"><defs><linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#ffdc85"/><stop offset="1" stop-color="#b45719"/></linearGradient></defs>
  <circle cx="247" cy="92" r="63" fill="url(#ridge)"/><path fill="#b47737" d="M0 149L88 80 131 113 200 66 265 122 324 74 360 120V176H0Z"/>
@@ -38,12 +43,12 @@ function art(slug) {
  <path fill="#30241e" d="M0 95L86 121 129 103 214 153 312 110 360 129V176H0Z"/>
  <path fill="#171619" d="M0 126L122 154 181 143 217 163 360 114V176H0Z"/></svg><b>Explore.</b><div class="lines"></div>` :
  flow ? `<svg viewBox="0 0 360 240" class="pipes"><path d="M54 120H148 M190 120H220Q246 120 246 95V79Q246 55 270 55H310 M220 120Q246 120 246 145V161Q246 185 270 185H310"/></svg>
- ${['mail','flow','web','check'].map((k,i)=>`<span class="node n${i}">${icon(k)}</span>`).join('')}` :
+ ${(rebuild?['code','flow','web','check']:['mail','flow','web','check']).map((k,i)=>`<span class="node n${i}">${icon(k)}</span>`).join('')}` :
  phone ? `<div class="notch"></div><small>My orders</small><strong>#0248</strong><div class="track">✓　 Received<br>✓　 Packed<br>●　 In transit</div><div class="lines"></div>` :
  `<strong>Post calendar</strong><div class="days">${Array.from({length:21},(_,i)=>`<span>${i+1}</span>`).join('')}</div>`
  return `<div class="scene" aria-hidden="true"><div class="model">
  <div class="panel ${web?'site':phone?'phone':flow?'flow':'calendar'}">${screen}</div>
- <div class="chip">${icon(web?'code':phone?'phone':flow?'flow':'check')}${web?'Responsive':phone?'Order updated':flow?'Lead saved':'Draft approved'}</div>
+ <div class="chip">${icon(web?'code':phone?'phone':flow?'flow':'check')}${web?'Responsive':phone?'Order updated':rebuild?'Output matched':flow?'Lead saved':'Draft approved'}</div>
  </div></div>`
 }
 export function layout(slug,tags,desc,body,brief,menu){

@@ -1,5 +1,12 @@
 // Render the full guidance in HTML so the checklists also work offline.
 const guides = {
+  'reverse-engineering': [
+    'What if the original developer has left?',
+    'A working screen and a sample export can give us a starting point. I separate observed behaviour from assumptions and record what still needs a test.',
+    'Prepare one example for a rebuild',
+    ['Choose the task that costs your team the most time.', 'Record the app version and the steps you took.', 'Use fictional data to capture one normal result and one exception.', 'Decide which details must match and which can change.'],
+    'Example acceptance test: an imported order keeps its original total, even when one line is refunded.'
+  ],
   'web-development': [
     'Why does my contact form say “sent” when no email arrives?',
     'A success message can mean the website accepted the form while the notification failed later. I trace a test enquiry from the browser to the server, then check the mail provider and the destination inbox.',

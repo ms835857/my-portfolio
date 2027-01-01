@@ -5,6 +5,7 @@
 - [Portfolio](https://ms835857.github.io/my-portfolio/)
 - [Business websites](https://ms835857.github.io/my-portfolio/web-development.html)
 - [Workflow automation](https://ms835857.github.io/my-portfolio/workflow-automation.html)
+- [Authorised software reverse engineering and application rebuilds](https://ms835857.github.io/my-portfolio/reverse-engineering.html)
 - [Mobile apps](https://ms835857.github.io/my-portfolio/mobile-app-development.html)
 [Review a Facebook draft](https://ms835857.github.io/my-portfolio/ai-draft-review.html#review) with a local naive Bayes model and [reproduce a classification error](https://ms835857.github.io/my-portfolio/testing-draft-classifier.html).
 
